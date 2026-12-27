@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>专题10 数列：方法统计与命题规律</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">@page {
+size: A4;
+margin: 16mm 15mm 18mm 15mm;
+}
+html { background: #ffffff; }
+body {
+font-family: "Microsoft YaHei", "PingFang SC", "SimSun", "Noto Sans CJK SC", sans-serif;
+font-size: 10.4pt;
+line-height: 1.68;
+color: #1f2937;
+max-width: none;
+margin: 0;
+padding: 0;
+background: #ffffff;
+}
+body > h1:first-of-type {
+text-align: center;
+margin-top: 22mm;
+margin-bottom: 7mm;
+font-size: 28pt;
+letter-spacing: 1px;
+color: #0f2f5b;
+line-height: 1.35;
+}
+body > h1:first-of-type ~ p:nth-of-type(-n+4) {
+text-align: center;
+font-size: 11pt;
+margin: 0.35em 0;
+color: #374151;
+}
+h1 {
+font-size: 22pt;
+color: #0f2f5b;
+margin: 0 0 0.6em 0;
+line-height: 1.35;
+border-bottom: 3px solid #1d4ed8;
+padding-bottom: 0.25em;
+}
+h2 {
+font-size: 16pt;
+color: #123c73;
+margin: 1.35em 0 0.65em 0;
+padding: 0.2em 0 0.2em 0.55em;
+border-left: 5px solid #2563eb;
+background: #f3f7fd;
+line-height: 1.4;
+break-after: avoid;
+page-break-after: avoid;
+}
+h3 {
+font-size: 12.8pt;
+color: #1e40af;
+margin: 1.05em 0 0.45em 0;
+line-height: 1.45;
+break-after: avoid;
+page-break-after: avoid;
+}
+h4 {
+font-size: 11.5pt;
+color: #1e3a8a;
+margin: 0.8em 0 0.35em 0;
+}
+p { margin: 0.45em 0; text-align: justify; }
+strong { color: #111827; }
+a { color: #1d4ed8; text-decoration: none; }
+blockquote {
+margin: 0.7em 0;
+padding: 0.55em 0.85em;
+border-left: 4px solid #93c5fd;
+background: #f8fafc;
+color: #334155;
+}
+blockquote p { margin: 0.25em 0; }
+ul, ol { margin: 0.45em 0 0.65em 1.35em; padding-left: 0.8em; }
+li { margin: 0.25em 0; }
+hr {
+border: none;
+border-top: 1px solid #dbeafe;
+margin: 1.1em 0;
+}
+code {
+font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+font-size: 0.92em;
+background: #f1f5f9;
+padding: 0.08em 0.3em;
+border-radius: 3px;
+color: #0f172a;
+}
+pre {
+background: #f8fafc;
+border: 1px solid #e2e8f0;
+border-radius: 6px;
+padding: 0.7em 0.9em;
+overflow-x: auto;
+font-size: 9pt;
+}
+table {
+width: 100%;
+border-collapse: collapse;
+margin: 0.75em 0 1em 0;
+font-size: 9pt;
+line-height: 1.48;
+table-layout: auto;
+}
+
+table:has(th:nth-child(9)) {
+table-layout: fixed;
+}
+table:has(th:nth-child(9)) col:nth-child(1) { width: 6% !important; }
+table:has(th:nth-child(9)) col:nth-child(2) { width: 6% !important; }
+table:has(th:nth-child(9)) col:nth-child(3) { width: 28% !important; }
+table:has(th:nth-child(9)) col:nth-child(4) { width: 7% !important; }
+table:has(th:nth-child(9)) col:nth-child(5) { width: 8% !important; }
+table:has(th:nth-child(9)) col:nth-child(n+6) { width: 11.25% !important; }
+table:has(th:nth-child(9)) th:nth-child(1),
+table:has(th:nth-child(9)) td:nth-child(1) { width: 6%; }
+table:has(th:nth-child(9)) th:nth-child(2),
+table:has(th:nth-child(9)) td:nth-child(2) { width: 6%; }
+table:has(th:nth-child(9)) th:nth-child(3),
+table:has(th:nth-child(9)) td:nth-child(3) { width: 28%; }
+table:has(th:nth-child(9)) th:nth-child(4),
+table:has(th:nth-child(9)) td:nth-child(4) { width: 7%; }
+table:has(th:nth-child(9)) th:nth-child(5),
+table:has(th:nth-child(9)) td:nth-child(5) { width: 8%; }
+table:has(th:nth-child(9)) th:nth-child(n+6),
+table:has(th:nth-child(9)) td:nth-child(n+6) { width: 11.25%; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+th {
+background: #eaf2fb;
+color: #123c73;
+font-weight: 700;
+border: 1px solid #bfdbfe;
+padding: 0.42em 0.5em;
+text-align: left;
+vertical-align: middle;
+}
+td {
+border: 1px solid #d6e4f5;
+padding: 0.4em 0.5em;
+vertical-align: top;
+word-break: break-word;
+}
+tbody tr:nth-child(even) td { background: #fbfdff; }
+math {
+font-family: "Cambria Math", "STIX Two Math", "Microsoft YaHei", serif;
+font-size: 1.03em;
+}
+math[display="block"] {
+display: block;
+margin: 0.55em 0;
+padding: 0.15em 0;
+overflow-x: auto;
+overflow-y: hidden;
+}
+.pagebreak {
+break-after: page;
+page-break-after: always;
+height: 0;
+margin: 0;
+padding: 0;
+}
+.avoid-break { break-inside: avoid; page-break-inside: avoid; }
+
+.chart {
+margin: 1em 0 1.2em 0;
+padding: 14px 16px 10px 16px;
+background: #f8fbff;
+border: 1px solid #dbeafe;
+border-radius: 10px;
+break-inside: avoid;
+page-break-inside: avoid;
+}
+.chart-title {
+font-weight: 700;
+color: #123c73;
+font-size: 10.5pt;
+margin-bottom: 10px;
+}
+.bar-row {
+display: grid;
+grid-template-columns: 260px 1fr 34px;
+column-gap: 10px;
+align-items: center;
+margin: 6px 0;
+font-size: 9pt;
+}
+.bar-label { color: #1f2937; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-track { background: #e2e8f0; height: 14px; border-radius: 7px; overflow: hidden; }
+.bar-fill { background: linear-gradient(90deg, #60a5fa, #1d4ed8); height: 100%; border-radius: 7px; }
+.bar-val { text-align: right; font-weight: 700; color: #1e40af; }
+@media print {
+a { color: inherit; text-decoration: none; }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+blockquote, .chart { break-inside: avoid; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1 id="专题10-数列方法统计与命题规律">专题10　数列：方法统计与命题规律</h1>
+<p><strong>数据范围</strong>：2022—2026 年高考真题 64 题（原卷 4
+个考点，17+18+14+15）。</p>
+<p><strong>分析对象</strong>：每题解答中实际使用的方法与思路；不是官方评分标准，而是对
+64 题解法的结构化复盘。</p>
+<p><strong>一句话结论</strong>：这卷题的“底盘”是基本量方程与公式直用（45/64
+题，70.3%）；真正的拉分点在求和变形、分类讨论、放缩估值，以及后两节的新定义/组合构造/逻辑证明。</p>
+<h2 id="统计口径">1　统计口径</h2>
+<ul>
+<li>以<strong>题</strong>为计数单位：某题解答中实质用到某方法，就记 1
+次；同一题中该法反复使用仍只记 1 次。</li>
+<li>一题可以同时使用多种方法，所以方法题次总和大于 64。本卷共
+<strong>169 个方法题次</strong>，平均每题 <strong>2.64</strong>
+个。</li>
+<li>方法标签由解答过程判断，不按题型机械贴：例如“分类讨论”只在确实按奇偶、正负、位置或参数分情形时计入；“计数/集合/概率”只在实际进行计数、集合运算或概率计算时计入。</li>
+<li>题目分布：2022 年 13 题、2023 年 15 题、2024 年 14 题、2025 年 11
+题、2026 年 11 题。</li>
+</ul>
+<h2 id="方法总频次">2　方法总频次</h2>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">排名</th>
+<th>代码</th>
+<th>方法</th>
+<th style="text-align: right;">题次</th>
+<th style="text-align: right;">占 64 题</th>
+<th style="text-align: right;">考点01</th>
+<th style="text-align: right;">考点02</th>
+<th style="text-align: right;">考点03</th>
+<th style="text-align: right;">考点04</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>M2</td>
+<td>通项与前 n 项和公式直用</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">51.6%</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>M1</td>
+<td>基本量方程法（首项、公差/公比）</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">46.9%</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>M3</td>
+<td>下标和、中项、片段和与奇偶项性质</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">23.4%</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>M15</td>
+<td>分类讨论</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">20.3%</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>M13</td>
+<td>放缩、夹逼与估值</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">17.2%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>M14</td>
+<td>函数、导数、单调性与凸性</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">15.6%</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>M17</td>
+<td>计数、集合、概率与组合构造</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">15.6%</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>M19</td>
+<td>充要条件、反证、反例与逻辑推理</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">15.6%</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>M4</td>
+<td>S_n 与 a_n 互化</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">15.6%</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>M8</td>
+<td>错位相减法</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9.4%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>M10</td>
+<td>分组求和与并项求和</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7.8%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>M5</td>
+<td>等差/等比判定与证明</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7.8%</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>M6</td>
+<td>累加法与累乘法</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4.7%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>M7</td>
+<td>构造辅助数列</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4.7%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>M18</td>
+<td>几何建模与数形结合</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3.1%</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>M12</td>
+<td>数学归纳法</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.6%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td>M16</td>
+<td>递推迭代与周期性</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.6%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td>M9</td>
+<td>裂项相消法</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.6%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td>M11</td>
+<td>倒序相加法</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>“占 64 题”= 使用该方法的题数/64；因一题可多标签，各方法占比之和大于
+100%。</p>
+</blockquote>
+<h3 id="高频方法条形图前-10">高频方法条形图（前 10）</h3>
+<div class="chart">
+<div class="chart-title">
+方法题次（前10，单位：题）
+</div>
+<div class="bar-row">
+<div class="bar-label">
+M2　通项与前 n 项和公式直用
+</div>
+<div class="bar-track">
+<div class="bar-fill" style="width:100.0%">
+
+</div>
+</div>
+<div class="bar-val">
+33
+</div>
+</div>
+<div class="bar-row">
+<div class="bar-label">
+M1　基本量方程法（首项、公差/公比）
+</div>
+<div class="bar-track">
+<div class="bar-fill" style="width:90.9%">
+
+</div>
+</div>
+<div class="bar-val">
+30
+</div>
+</div>
+<div class="bar-row">
+<div class="bar-label">
+M3　下标和、中项、片段和与奇偶项性质
+</div>
+<div class="bar-track">
+<div class="bar-fill" style="width:45.5%">
+
+</div>
+</div>
+<div class="bar-val">
+15
+</div>
+</div>
+<div class="bar-row">
+<div class="bar-label">
+M15　分类讨论
+</div>
+<div class="bar-track">
+<div class="bar-fill" style="width:39.4%">
+
+</div>
+</div>
+<div class="bar-val">
+13
+</div>
+</div>
+<div class="bar-row">
+<div class="bar-label">
+M13　放缩、夹逼与估值
+</div>
+<div class="bar-track">
+<div class="bar-fill" style="width:33.3%">
+
+</div>
+</div>
+<div class="bar-val">
+11
+</div>
+</div>
+<div class="bar-row">
+<div class="bar-label">
+M14　函数、导数、单调性与凸性
+</div>
+<div class="bar-track">
+<div class="bar-fill" style="width:30.3%">
+
+</div>
+</div>
+<div class="bar-val">
+10
+</div>
+</div>
+<div class="bar-row">
+<div class="bar-label">
+M17　计数、集合、概率与组合构造
+</div>
+<div class="bar-track">
+<div class="bar-fill" style="width:30.3%">
+
+</div>
+</div>
+<div class="bar-val">
+10
+</div>
+</div>
+<div class="bar-row">
+<div class="bar-label">
+M19　充要条件、反证、反例与逻辑推理
+</div>
+<div class="bar-track">
+<div class="bar-fill" style="width:30.3%">
+
+</div>
+</div>
+<div class="bar-val">
+10
+</div>
+</div>
+<div class="bar-row">
+<div class="bar-label">
+M4　S_n 与 a_n 互化
+</div>
+<div class="bar-track">
+<div class="bar-fill" style="width:30.3%">
+
+</div>
+</div>
+<div class="bar-val">
+10
+</div>
+</div>
+<div class="bar-row">
+<div class="bar-label">
+M8　错位相减法
+</div>
+<div class="bar-track">
+<div class="bar-fill" style="width:18.2%">
+
+</div>
+</div>
+<div class="bar-val">
+6
+</div>
+</div>
+</div>
+<h2 id="先看结论哪些方法是主线">3　先看结论：哪些方法是主线</h2>
+<ol type="1">
+<li><strong>基本量 + 公式直用是绝对主线。</strong> M2（33 题）与 M1（30
+题）合计 63 个题次；至少用到其一的有 <strong>45/64
+题（70.3%）</strong>。本卷大多数选择、填空和解答第一问，都是“设首项与公差/公比—列方程—求基本量—代公式”。</li>
+<li><strong>性质法是提速器。</strong> M3（15
+题）把下标和、中项、片段和、奇偶项性质用出来，往往可以省去解基本量；典型如考点01第3、4、5题，考点02第5、10、17题。</li>
+<li><strong>分类讨论是高频陷阱。</strong> M15（13
+题）分散在四个考点：公差/公比的正负、奇偶项、参数范围、位置关系、等比数列的奇偶子列等。分类标准一旦不统一，很容易重漏。</li>
+<li><strong>放缩与函数观点是压轴题的门槛。</strong> M13（11
+题）、M14（10
+题）主要出现在后两节：估值、夹逼、判别式、单调性、凸性、连分数渐近性等。</li>
+<li><strong>求和技术高度集中在考点03。</strong> M8（6 题）、M10（5
+题）、M9（1 题）、M11（0 题）；考点03 中有 10/14
+题（71.4%）至少用到一种求和技术。错位相减与分组并项是绝对重点；倒序相加在本卷没有出现，但仍属于必须掌握的基础方法。</li>
+<li><strong>后两节从“算”转向“证”。</strong> 考点04 中
+M19（7/15）、M13（6/15）、M17（6/15）位居前列；矩阵性质、集合操作、概率证明、抽屉原理、递推唯一性等，考查的是构造、证明与逻辑表达。</li>
+</ol>
+<h2 id="按方法族看结构">4　按方法族看结构</h2>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr>
+<th>方法族</th>
+<th>包含代码</th>
+<th style="text-align: right;">标签题次</th>
+<th style="text-align: right;">占全部题次</th>
+<th style="text-align: right;">涉及题数</th>
+<th style="text-align: right;">涉及题占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 基本运算与性质</td>
+<td>M1、M2、M3、M4</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">52.1%</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">78.1%</td>
+</tr>
+<tr>
+<td>B 求和技术</td>
+<td>M10、M11、M8、M9</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">7.1%</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">15.6%</td>
+</tr>
+<tr>
+<td>C 递推构造与归纳</td>
+<td>M12、M16、M6、M7</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4.7%</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">10.9%</td>
+</tr>
+<tr>
+<td>D 函数、不等式与讨论</td>
+<td>M13、M14、M15</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">20.1%</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">40.6%</td>
+</tr>
+<tr>
+<td>E 判定、组合、几何与逻辑</td>
+<td>M17、M18、M19、M5</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">16.0%</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">32.8%</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>方法族按代码划分；同一题可能落入多个族，所以“涉及题数”相加会超过
+64。</p>
+</blockquote>
+<p>从标签题次看，<strong>基本运算与性质占
+52.1%</strong>，<strong>函数、不等式与讨论占
+20.1%</strong>，其余三个族合计约
+27.9%。这符合“基础题占多数、压轴题重综合”的命题结构。</p>
+<h2 id="四个考点的方法画像">5　四个考点的“方法画像”</h2>
+<h3 id="考点01-等差数列17-题">考点01　等差数列（17 题）</h3>
+<ul>
+<li>高频：M2 14 题、M1 11 题、M3 5 题、M14 4 题。</li>
+<li>画像：绝大多数题是基本量计算与性质直用；真正区分度在第7题（数学文化/几何建模）、第10题（参数范围与“至少两项”）、第16题（不同值的计数）、第17题（对数函数与等差中项综合）。</li>
+<li>提醒：第9题
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>1</mn></msub><annotation encoding="application/x-tex">a_1</annotation></semantics></math>
+不唯一（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>≤</mo><msub><mi>a</mi><mn>1</mn></msub><mo>≤</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">8\le a_1\le10</annotation></semantics></math>），答案是“一个取值”而非唯一值。</li>
+</ul>
+<h3 id="考点02-等比数列18-题">考点02　等比数列（18 题）</h3>
+<ul>
+<li>高频：M2 14 题、M1 7 题、M3 6 题、M15 4 题。</li>
+<li>画像：前半部分是标准的基本量与性质题；后半部分连续出现“分段/区间/反例/逻辑判断”的综合题（第8、12、13、14、15题）。第8题把“每三项和”与“连续9项等比”结合，是本卷最难的客观题之一。</li>
+<li>提醒：等比数列要优先检查
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q=1</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q=0</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q&lt;0</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">q=-1</annotation></semantics></math>
+等边界；求
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>n</mi></msub><annotation encoding="application/x-tex">S_n</annotation></semantics></math>
+时不要漏掉
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q=1</annotation></semantics></math>
+的讨论。</li>
+</ul>
+<h3 id="考点03-数列求和14-题">考点03　数列求和（14 题）</h3>
+<ul>
+<li>高频：M1 9 题、M4 7 题、M8 6 题、M10 5 题。</li>
+<li>画像：解答题占比高（11/14）；大多数题先求通项，再用错位相减、分组/并项或裂项。第4、5、9、12题分别把“集合计数”“子集和”“分段递推”“奇偶并项”与求和结合，属于二轮复习的重点综合题。</li>
+<li>提醒：错位相减要注意项数、公比的指数、最后一项的符号；分组求和要先判断奇偶或正负，再决定分组方式；裂项后要检查首尾剩项。</li>
+</ul>
+<h3 id="考点04-概念通项与综合应用15-题">考点04　概念、通项与综合应用（15
+题）</h3>
+<ul>
+<li>高频：M19 7 题、M13 6 题、M17 6 题、M15 5 题、M14 4 题。</li>
+<li>画像：这是全卷“新定义 +
+证明”的集中区。第8题（矩阵性质）、第9题（可分序列与概率）、第10题（操作序列与充要条件）、第11题（抽屉原理）、第13题（递推唯一性与反例）都不是套公式题。</li>
+<li>提醒：这类题先翻译定义（如“四个数成等差”转成“四个下标成等差”），再找不变量/奇偶性/极端情形；证明充要条件时必须分开证“必要性”和“充分性”。</li>
+</ul>
+<h2 id="命题规律与趋势">6　命题规律与趋势</h2>
+<ol type="1">
+<li><strong>基础题“稳”</strong>：等差、等比的基本量、通项、求和、中项与下标和性质仍是主体；全卷
+45/64 题至少用到 M1 或 M2。</li>
+<li><strong>求和题“活”</strong>：错位相减、分组并项、裂项相消是核心，但命题越来越多地把求和与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>n</mi></msub><annotation encoding="application/x-tex">S_n</annotation></semantics></math>
+与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>n</mi></msub><annotation encoding="application/x-tex">a_n</annotation></semantics></math>
+互化、奇偶讨论、集合计数、分段递推结合，单靠记套路不够。</li>
+<li><strong>压轴题“新”</strong>：2024—2026
+年的新定义题明显增多（矩阵性质、集合操作、概率证明、连续 9
+项等比等），重点从“算出结果”转向“读懂定义、构造例子、写出证明”。</li>
+<li><strong>跨知识点“巧”</strong>：函数单调性/导数、对数、几何体积、集合与概率、抽屉原理都会进入数列题；数列只是载体，真正的工具来自函数、不等式、组合。</li>
+<li><strong>逻辑要求“严”</strong>：充分必要条件、存在性、恒成立、反例、唯一性等表述频繁出现；答题时要分清“存在”“任意”“恒成立”“有解”的量化对象。</li>
+</ol>
+<h2 id="重点难题与创新题建议二刷">7　重点难题与创新题（建议二刷）</h2>
+<ul>
+<li><strong>考点01</strong>：第7题（数学文化 +
+几何建模）、第10题（参数范围）、第16题（不同值计数）、第17题（对数函数综合）。</li>
+<li><strong>考点02</strong>：第8题（分块和 +
+连续9项等比最值）、第12题（差集为区间）、第13题（等差/等比公共项个数的逻辑判断）、第14题（体积）、第15题（等差/等比分段）。</li>
+<li><strong>考点03</strong>：第1题（存在性判断）、第4题（集合计数 +
+奇偶分组 + 求和）、第5题（子集和 + 超递增）、第9题（分段递推 +
+分块求和）、第12题（恒等式 + 奇偶并项）、第14题（判别式 + 范围）。</li>
+<li><strong>考点04</strong>：第4题（倒数估计）、第6题（连分数）、第8题（矩阵性质）、第9题（可分序列/概率）、第10题（操作序列/充要证明）、第11题（抽屉原理）、第13题（递推唯一性/反例）、第14题（判别式/范围）。</li>
+</ul>
+<h2 id="易错点清单">8　易错点清单</h2>
+<ol type="1">
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>n</mi></msub><annotation encoding="application/x-tex">S_n</annotation></semantics></math>
+与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>n</mi></msub><annotation encoding="application/x-tex">a_n</annotation></semantics></math>
+互化</strong>：用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><msub><mi>S</mi><mi>n</mi></msub><mo>−</mo><msub><mi>S</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">a_n=S_n-S_{n-1}</annotation></semantics></math>
+时忘记
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n\ge2</annotation></semantics></math>，不验证
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math>；由
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>n</mi></msub><annotation encoding="application/x-tex">S_n</annotation></semantics></math>
+求通项后不回头检验首项。</li>
+<li><strong>等比数列的边界</strong>：忘记讨论
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q=1</annotation></semantics></math>；忽略
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q&lt;0</annotation></semantics></math>
+时的奇偶交替；把
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q=0</annotation></semantics></math>
+或含零项的数列当作等比数列。</li>
+<li><strong>下标和/中项性质的条件</strong>：必须是等差或等比数列；等比中项要注意符号与项的位置，不能随意写成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>=</mo><mi>b</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">a^2=bc</annotation></semantics></math>
+后忽略“同号”。</li>
+<li><strong>错位相减</strong>：相减后项数数错、最后一项符号错、等比部分公比与项数不匹配。</li>
+<li><strong>分组/并项</strong>：奇偶分组时漏掉首项或末项；等差+等比分段时重复计算交界项（如考点02第15题的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>3</mn></msub><annotation encoding="application/x-tex">a_3</annotation></semantics></math>）；取绝对值分段时忘记零点。</li>
+<li><strong>存在性/恒成立</strong>：把“存在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>”与“对任意
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>”混淆；把“有解”与“恒成立”混同；判别式忘记检查二次项系数是否为零。</li>
+<li><strong>范围题取等</strong>：判别式
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta\ge0</annotation></semantics></math>、区间端点、参数边界要单独检验；最后写成开/闭区间前先代入端点。</li>
+<li><strong>构造/证明题</strong>：只证必要性漏充分性；构造后不验证“每组四个数确实是等差数列/每步操作确实属于
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>”；计数时重复计数或漏算。</li>
+<li><strong>分类讨论</strong>：分类标准要统一（按奇偶、按正负、按位置、按参数）；最后要合并结果并检查是否遗漏边界。</li>
+</ol>
+<h2 id="复习建议">9　复习建议</h2>
+<ol type="1">
+<li><strong>先保基本盘</strong>：把 M1/M2/M3
+练到“看到条件就能列式、看到下标就能用性质”。本卷 70%
+以上的题都建立在这三项上。</li>
+<li><strong>求和专题按“通项特征”选方法</strong>：等差×等比→错位相减；分式型→裂项；奇偶/正负交替→分组并项；倒序可用时→倒序相加。每类至少配
+5—8 道变式。</li>
+<li><strong>压轴题练“翻译 + 构造 +
+证明”</strong>：先用自己的话复述定义，再找特殊值/极端情形；证明充要条件时按“必要性—充分性”分段；计数题先用小
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+枚举找规律，再一般化。</li>
+<li><strong>建立方法卡片</strong>：每一张卡片写“触发条件—操作步骤—易错点—一道母题”。例如“看到
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>n</mi></msub><annotation encoding="application/x-tex">S_n</annotation></semantics></math>
+与
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>n</mi></msub><annotation encoding="application/x-tex">a_n</annotation></semantics></math>
+混合→先作差，再验
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math>”。</li>
+<li><strong>二刷重点</strong>：上面列出的 24
+道重点题，隔一周重做；重点看“为什么想到这个方法”，而不只是算对。</li>
+</ol>
+<h2 id="附录-a-逐题方法索引">附录 A　逐题方法索引</h2>
+<p>说明：方法代码见正文；答案简表见《完整解答》或 CSV 索引。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>编号</th>
+<th>方法代码</th>
+<th>关键思路</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1-01</td>
+<td>M1、M2、M15、M17</td>
+<td>6组和共108，等差求和得首尾和36；由奇偶性、范围排除d=2，再构造配对验证d=4。</td>
+</tr>
+<tr>
+<td>1-02</td>
+<td>M1、M2</td>
+<td>由S3、S5列基本量方程求a1、d，再代S6公式。</td>
+</tr>
+<tr>
+<td>1-03</td>
+<td>M2、M3</td>
+<td>S9=9a5求出a5，再由a3+a7=2a5得解。</td>
+</tr>
+<tr>
+<td>1-04</td>
+<td>M1、M3</td>
+<td>由S10-S5=5a8=0得a8=0，结合a5=1求d、a1。</td>
+</tr>
+<tr>
+<td>1-05</td>
+<td>M1、M2、M3</td>
+<td>由下标和得a4=5，再由a4a8=45得a8=9，求d后算S5。</td>
+</tr>
+<tr>
+<td>1-06</td>
+<td>M2、M4、M5、M19</td>
+<td>正向用S_n/n=a1+(n-1)d/2，反向用a_n=S_n-S_{n-1}，证明甲、乙等价。</td>
+</tr>
+<tr>
+<td>1-07</td>
+<td>M1、M3、M18</td>
+<td>将举步比化为坐标增量，由OA斜率得0.5+k1+k2+k3=2.9，再用等差中项求k3。</td>
+</tr>
+<tr>
+<td>1-08</td>
+<td>M1、M2</td>
+<td>由a4-a1=3d求d=2，再代S6公式得24。</td>
+</tr>
+<tr>
+<td>1-09</td>
+<td>M1、M2、M4、M14</td>
+<td>展开S6与a6得d=-2；S_n≤S5恒成立等价于a5≥0且a6≤0，得a1∈[8,10]。</td>
+</tr>
+<tr>
+<td>1-10</td>
+<td>M2、M14、M15</td>
+<td>S_n=d/2·n(n-1)，按d符号讨论；d&gt;0时递增，只需S2、S3∈(0,1)，得0&lt;d&lt;1/3。</td>
+</tr>
+<tr>
+<td>1-11</td>
+<td>M2</td>
+<td>直接代S6=6a1+15d得12。</td>
+</tr>
+<tr>
+<td>1-12</td>
+<td>M1、M2</td>
+<td>写出a_n=n、b_n=q<sup>{n-1}，由1+2q+3q</sup>2=2解得q=1/3。</td>
+</tr>
+<tr>
+<td>1-13</td>
+<td>M2</td>
+<td>S7=28+7c&lt;0，解得c&lt;-4。</td>
+</tr>
+<tr>
+<td>1-14</td>
+<td>M1、M2</td>
+<td>由a3+a4、3a2+a5列基本量方程组求a1=-4、d=3，再算S10=95。</td>
+</tr>
+<tr>
+<td>1-15</td>
+<td>M1、M2</td>
+<td>展开2S3=3S2+6得3d=6，故d=2。</td>
+</tr>
+<tr>
+<td>1-16</td>
+<td>M1、M2、M14、M17</td>
+<td>由S5=0得a1=-2d，S_n=d/2·n(n-5)；S_i=S_j等价于i+j=5，仅两组重复，故98个。</td>
+</tr>
+<tr>
+<td>1-17</td>
+<td>M3、M14</td>
+<td>(1)由过点求a=2，利用log2单调性得1&lt;x&lt;2；(2)由等差中项得a<sup>2=(x+1)(x+2)/x</sup>2，x&gt;0时值域为(1,+∞)，故a&gt;1。</td>
+</tr>
+<tr>
+<td>2-01</td>
+<td>M2、M5</td>
+<td>等差且等比的非零数列只能是常数列，逐项验证。</td>
+</tr>
+<tr>
+<td>2-02</td>
+<td>M1、M3</td>
+<td>用等比中项列关于公差的方程，舍去d=0，求a10。</td>
+</tr>
+<tr>
+<td>2-03</td>
+<td>M1、M2</td>
+<td>将S5、S3统一为关于q的方程，因式分解后由q&gt;0得q=2。</td>
+</tr>
+<tr>
+<td>2-04</td>
+<td>M4、M2</td>
+<td>由a_{n+1}=2S_n+2逐步计算a2,a3,a4。</td>
+</tr>
+<tr>
+<td>2-05</td>
+<td>M2、M3、M15</td>
+<td>利用S6=S2+q<sup>2S4求q</sup>2，再由S8=S2(1+q<sup>2+q</sup>4+q^6)得值。</td>
+</tr>
+<tr>
+<td>2-06</td>
+<td>M1、M2</td>
+<td>将a2-a5因式分解并与前三项和相除，求q=1/2、a1=96。</td>
+</tr>
+<tr>
+<td>2-07</td>
+<td>M1、M2</td>
+<td>由S3、a3、q&gt;0解出q=1/2、a1=4，再逐项验证。</td>
+</tr>
+<tr>
+<td>2-08</td>
+<td>M2、M13、M15</td>
+<td>每组三项和为2n；连续9项至少含两个完整三项组，得q^3&lt;=3/2，并构造取等。</td>
+</tr>
+<tr>
+<td>2-09</td>
+<td>M2</td>
+<td>由前两项求公比q=3，再算a4。</td>
+</tr>
+<tr>
+<td>2-10</td>
+<td>M2、M3</td>
+<td>S8=S4(1+q<sup>4)，解出q</sup>4=16，由q&gt;0得q=2。</td>
+</tr>
+<tr>
+<td>2-11</td>
+<td>M1、M2</td>
+<td>写出a_n=n、b_n=q^{n-1}，由前三项和为2列二次方程。</td>
+</tr>
+<tr>
+<td>2-12</td>
+<td>M13、M15</td>
+<td>差集为区间的条件是两段正差区间连通，等价于q^{n-1}(q-2)+q&gt;=0对所有n成立。</td>
+</tr>
+<tr>
+<td>2-13</td>
+<td>M5、M14、M15、M19</td>
+<td>等差/等比交点个数；②用正负交替的等比数列构造无穷多个公共项，③按q正负及奇偶讨论。</td>
+</tr>
+<tr>
+<td>2-14</td>
+<td>M2、M18</td>
+<td>由圆柱体积比与直径比分别求斗高、升高。</td>
+</tr>
+<tr>
+<td>2-15</td>
+<td>M1、M2、M3</td>
+<td>由a5、a9求后7项公比r=2，再求a7与前3项，注意a3不重复计数。</td>
+</tr>
+<tr>
+<td>2-16</td>
+<td>M2</td>
+<td>直接代入等比数列求和公式。</td>
+</tr>
+<tr>
+<td>2-17</td>
+<td>M2、M3</td>
+<td>利用S6=S3(1+q<sup>3)约去非零S3，解q</sup>3=-1/8。</td>
+</tr>
+<tr>
+<td>2-18</td>
+<td>M1、M3</td>
+<td>由下标和性质得a2=1，再由a9a10=q<sup>15=-8得q</sup>5=-2，故a7=-2。</td>
+</tr>
+<tr>
+<td>3-01</td>
+<td>M3、M15、M19</td>
+<td>由|S_k|严格递减得S_k有界，按奇偶子列与等比公比分类讨论，排除A、B、D，并构造C的实例。</td>
+</tr>
+<tr>
+<td>3-02</td>
+<td>M4、M10</td>
+<td>由S_n求a_n=9-2n，判断正负后分段去绝对值求和。</td>
+</tr>
+<tr>
+<td>3-03</td>
+<td>M1、M2、M13</td>
+<td>由2a_3=a_1+a_2求得q=-1/2，再用等比求和公式验证A、C、D，并用n=2否定B。</td>
+</tr>
+<tr>
+<td>3-04</td>
+<td>M1、M17、M10、M8</td>
+<td>基本量求通项；将E_n计数化为偶数项与3的幂次项个数，再按奇偶配对和3的幂次区间分组，最后错位相减。</td>
+</tr>
+<tr>
+<td>3-05</td>
+<td>M1、M17、M13、M2</td>
+<td>基本量求通项；T_n为{0,1}子集和，先证最大子集和小于下一项，再利用超递增性证明元素互异并计数求和。</td>
+</tr>
+<tr>
+<td>3-06</td>
+<td>M5、M7、M8</td>
+<td>同乘n(n+1)构造{n a_n}为等差数列；求导后错位相减求f’(-2)。</td>
+</tr>
+<tr>
+<td>3-07</td>
+<td>M4、M1、M2、M10</td>
+<td>由S_n与a_(n+1)的关系求公比q=5/3和首项a_1=1，再对S_n分组求和。</td>
+</tr>
+<tr>
+<td>3-08</td>
+<td>M4、M1、M8</td>
+<td>由4S_n=3a_n+4求通项，将b_n化为4n·3^(n-1)后错位相减。</td>
+</tr>
+<tr>
+<td>3-09</td>
+<td>M1、M6、M10、M8</td>
+<td>基本量求a_n=2<sup>(n-1)；b_n按区间累加得b_n=k(2n+1-2</sup>k)，再分块求和并错位相减。</td>
+</tr>
+<tr>
+<td>3-10</td>
+<td>M4、M6、M8</td>
+<td>由2S_n=na_n作差得递推式，累乘求a_n=n-1；{a_(n+1)/2<sup>n}={n/2</sup>n}用错位相减。</td>
+</tr>
+<tr>
+<td>3-11</td>
+<td>M1、M3、M10、M15</td>
+<td>基本量求a_n=2n+3；b_n按奇偶分段，分别求T_n并与S_n作差比较。</td>
+</tr>
+<tr>
+<td>3-12</td>
+<td>M1、M4、M3、M8</td>
+<td>基本量求通项；利用b_(n+1)=2b_n与S_(n+1)-S_n=a_(n+1)证恒等式，再按奇偶并项后错位相减。</td>
+</tr>
+<tr>
+<td>3-13</td>
+<td>M4、M6、M9、M13</td>
+<td>由{S_n/a_n}为等差数列得S_n与a_n的关系，作差后累乘求a_n，再裂项相消证明不等式。</td>
+</tr>
+<tr>
+<td>3-14</td>
+<td>M4、M5、M1、M14</td>
+<td>由2S_n/n+n=2a_n+1作差得a_n-a_(n-1)=1；由等比条件求a_1=-12，再求二次型S_n的最小值。</td>
+</tr>
+<tr>
+<td>4-01</td>
+<td>M19</td>
+<td>存在常数夹在两数列之间强于逐项a_n&lt;=b_n；用a_n=b_n=n否定必要性。</td>
+</tr>
+<tr>
+<td>4-02</td>
+<td>M13、M14</td>
+<td>对一切λ构成三角形等价于max(a,b)&lt;2min(a,b)，再考察a_n/b_n的单调性与临界值。</td>
+</tr>
+<tr>
+<td>4-03</td>
+<td>M7、M14</td>
+<td>平移y_n=a_n-6把递推化为y_{n+1}=y_n^3/4，按初始值与±2比较判断单调性和有界性。</td>
+</tr>
+<tr>
+<td>4-04</td>
+<td>M7、M13、M14</td>
+<td>取倒数化为b_{n+1}-b_n=1/(3-a_n)，先估a10&lt;1/4，再对b100作上下界估计。</td>
+</tr>
+<tr>
+<td>4-05</td>
+<td>M19、M15</td>
+<td>公差d≠0时，递增等价于d&gt;0，也等价于最终各项为正。</td>
+</tr>
+<tr>
+<td>4-06</td>
+<td>M13、M14</td>
+<td>识别为连分数渐近分数，利用奇偶项交错单调性判断b4&lt;b7。</td>
+</tr>
+<tr>
+<td>4-07</td>
+<td>M17、M2</td>
+<td>排序后由最小、次小、次大、最大和恢复四数，得两组解，再乘4!。</td>
+</tr>
+<tr>
+<td>4-08</td>
+<td>M17、M15、M19</td>
+<td>矩形平衡条件；按u_i=a_{i1}+a_{i4}、m_i=a_{i2}+a_{i3}求和得上界；6×6时证明各行均为第一行的±1倍。</td>
+</tr>
+<tr>
+<td>4-09</td>
+<td>M17、M15、M19</td>
+<td>项成等差转为下标成四项等差；构造三组公差3和连续四数组；统计两族可行对得到P_m&gt;1/8。</td>
+</tr>
+<tr>
+<td>4-10</td>
+<td>M17、M15、M19</td>
+<td>每次操作使四对数和各增1；(2)看四对增量和是否相等；(3)把操作编码为偶重量列并构造多重图度数列。</td>
+</tr>
+<tr>
+<td>4-11</td>
+<td>M13、M17、M19</td>
+<td>凸性给出r_j&lt;=j，a_i&gt;=b_i给出r_j&gt;=j；构造S_k=A_k-B_{r_k}并用抽屉原理。</td>
+</tr>
+<tr>
+<td>4-12</td>
+<td>M1、M2、M13</td>
+<td>由端点把b_k夹在2^k±1之间，再用比值夹逼得公比2、首项2。</td>
+</tr>
+<tr>
+<td>4-13</td>
+<td>M12、M16、M19</td>
+<td>递推枚举；用两种生成方式消元得a_i+2a_j=3^{m-1}，结合归纳与递增性锁定奇数项。</td>
+</tr>
+<tr>
+<td>4-14</td>
+<td>M1、M13、M15</td>
+<td>存在c_n等价于二次方程判别式非负，得a_n&lt;=d/2或a_n&gt;=d；对n=2锁定d&lt;=2。</td>
+</tr>
+<tr>
+<td>4-15</td>
+<td>M1、M3、M17</td>
+<td>由差相等求d=2b1并证a1=b1；第(2)问化为2^{k-2}=m，计数k=2..10。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="附录-b-全卷答案速查">附录 B　全卷答案速查</h2>
+<h3 id="考点01-等差数列">考点01　等差数列</h3>
+<table>
+<thead>
+<tr>
+<th>题号</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>B</td>
+</tr>
+<tr>
+<td>2</td>
+<td>B</td>
+</tr>
+<tr>
+<td>3</td>
+<td>D</td>
+</tr>
+<tr>
+<td>4</td>
+<td>B</td>
+</tr>
+<tr>
+<td>5</td>
+<td>C</td>
+</tr>
+<tr>
+<td>6</td>
+<td>C</td>
+</tr>
+<tr>
+<td>7</td>
+<td>D</td>
+</tr>
+<tr>
+<td>8</td>
+<td>24</td>
+</tr>
+<tr>
+<td>9</td>
+<td>d=-2；a_1=9（不唯一，8≤a_1≤10）</td>
+</tr>
+<tr>
+<td>10</td>
+<td>(0, 1/3)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>12</td>
+</tr>
+<tr>
+<td>12</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td>13</td>
+<td>(-∞, -4)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>95</td>
+</tr>
+<tr>
+<td>15</td>
+<td>2</td>
+</tr>
+<tr>
+<td>16</td>
+<td>98</td>
+</tr>
+<tr>
+<td>17</td>
+<td>(1) 1&lt;x&lt;2；(2) a&gt;1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="考点02-等比数列">考点02　等比数列</h3>
+<table>
+<thead>
+<tr>
+<th>题号</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>C</td>
+</tr>
+<tr>
+<td>2</td>
+<td>C</td>
+</tr>
+<tr>
+<td>3</td>
+<td>C</td>
+</tr>
+<tr>
+<td>4</td>
+<td>C</td>
+</tr>
+<tr>
+<td>5</td>
+<td>C</td>
+</tr>
+<tr>
+<td>6</td>
+<td>D</td>
+</tr>
+<tr>
+<td>7</td>
+<td>AD</td>
+</tr>
+<tr>
+<td>8</td>
+<td>∛(3/2)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>54</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2</td>
+</tr>
+<tr>
+<td>11</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td>12</td>
+<td>[2, +∞)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>①③④</td>
+</tr>
+<tr>
+<td>14</td>
+<td>23；57.5</td>
+</tr>
+<tr>
+<td>15</td>
+<td>48；384</td>
+</tr>
+<tr>
+<td>16</td>
+<td>189</td>
+</tr>
+<tr>
+<td>17</td>
+<td>-1/2</td>
+</tr>
+<tr>
+<td>18</td>
+<td>-2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="考点03-数列求和">考点03　数列求和</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>题号</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>C</td>
+</tr>
+<tr>
+<td>2</td>
+<td>C</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ACD</td>
+</tr>
+<tr>
+<td>4</td>
+<td>(1) a_n=2n，b_n=3^(n-1)；(2)(i) c_(3<sup>n)=(3</sup>n+2n+1)/2；(ii)
+[3<sup>(2n+1)+(4n-6)3</sup>n+3]/4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>(1) a_n=3n-1，b_n=2^n；(2)(i) 证明；(ii)
+(3n-4)4<sup>n+2</sup>(n+2)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>(1) 证明；(2) f’(-2)=[7-(3m+7)(-2)^m]/9</td>
+</tr>
+<tr>
+<td>7</td>
+<td>(1) a_n=(5/3)^(n-1)；(2) (15/4)[(5/3)^n-1]-(3/2)n</td>
+</tr>
+<tr>
+<td>8</td>
+<td>(1) a_n=4(-3)^(n-1)；(2) T_n=1+(2n-1)3^n</td>
+</tr>
+<tr>
+<td>9</td>
+<td>(1) a_n=2<sup>(n-1)，S_n=2</sup>n-1；(2)(i) 证明；(ii)
+[(3n-1)4^n+1]/9</td>
+</tr>
+<tr>
+<td>10</td>
+<td>(1) a_n=n-1；(2) T_n=2-(n+2)/2^n</td>
+</tr>
+<tr>
+<td>11</td>
+<td>(1) a_n=2n+3；(2) 证明</td>
+</tr>
+<tr>
+<td>12</td>
+<td>(1) a_n=2n-1，b_n=2^(n-1)；(2) 证明；(3) 8[(3n-1)4^n+1]/9</td>
+</tr>
+<tr>
+<td>13</td>
+<td>(1) a_n=n(n+1)/2；(2) 证明</td>
+</tr>
+<tr>
+<td>14</td>
+<td>(1) 证明；(2) S_n 的最小值为 -78</td>
+</tr>
+</tbody>
+</table>
+<h3 id="考点04-数列的概念通项公式及综合应用">考点04　数列的概念、通项公式及综合应用</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>题号</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2</td>
+<td>B</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B</td>
+</tr>
+<tr>
+<td>4</td>
+<td>B</td>
+</tr>
+<tr>
+<td>5</td>
+<td>C</td>
+</tr>
+<tr>
+<td>6</td>
+<td>D</td>
+</tr>
+<tr>
+<td>7</td>
+<td>48</td>
+</tr>
+<tr>
+<td>8</td>
+<td>(1) A1 否，A2 是；(2) 12；(3) 证明</td>
+</tr>
+<tr>
+<td>9</td>
+<td>(1) (1,2),(1,6),(5,6)；(2)(3) 证明</td>
+</tr>
+<tr>
+<td>10</td>
+<td>(1) (3,4,4,5,8,4,3,10)；(2) 不存在；(3) 证明</td>
+</tr>
+<tr>
+<td>11</td>
+<td>(1) (0,1,1,2)；(2) r_n=n；(3) 证明</td>
+</tr>
+<tr>
+<td>12</td>
+<td>(1) a_n=2n+1，和=3·4^(n-1)；(2)(Ⅰ) 证明；(Ⅱ)
+b_n=2<sup>n，和=2</sup>(n+1)-2</td>
+</tr>
+<tr>
+<td>13</td>
+<td>(1) 7 或 9；(2) p 真，q 假；(3)
+a_(2m)=3<sup>m，a_(2m-1)=5·3</sup>(m-2) (m≥2)，a_1=1</td>
+</tr>
+<tr>
+<td>14</td>
+<td>(1) S_n=n(3n-5)/2；(2) (1,2]</td>
+</tr>
+<tr>
+<td>15</td>
+<td>(1) 证明；(2) 9</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>资料说明</strong>：原卷 PDF 共 12
+页，文字层存在字体编码损坏；本汇总依据逐页渲染图像重新录入题面，并对 64
+题的答案、公式和关键证明做了独立计算/程序核验。</p>
+</body>
+</html>

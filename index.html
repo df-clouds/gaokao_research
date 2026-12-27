@@ -1,0 +1,1745 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="专题 10 数列：2022—2026 高考数学真题研究。64 道真题、169 个方法题次、25 项程序核验，附完整解答、方法统计、逐题索引与研究路径。">
+  <meta name="theme-color" content="#123b3c">
+  <title>专题 10 · 数列研究｜高考数学研究成果</title>
+  <style>
+    :root {
+      --ink: #102a2b;
+      --muted: #5c6e6c;
+      --paper: #f4f0e6;
+      --paper-light: #fbf9f3;
+      --deep: #123b3c;
+      --deep-2: #0c2d2f;
+      --accent: #cf6a3a;
+      --accent-dark: #a84d25;
+      --gold: #b88a45;
+      --line: rgba(16, 42, 43, 0.14);
+      --white: #fffdf8;
+      --shadow: 0 22px 60px rgba(16, 42, 43, 0.12);
+      --radius: 22px;
+      --sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+      --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, SimSun, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.7;
+      background:
+        radial-gradient(circle at 92% 4%, rgba(207, 106, 58, 0.13), transparent 27rem),
+        radial-gradient(circle at 4% 38%, rgba(18, 59, 60, 0.08), transparent 30rem),
+        var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 100;
+      padding: 10px 16px;
+      color: var(--white);
+      background: var(--deep);
+      border-radius: 10px;
+      transform: translateY(-150%);
+      transition: transform 0.2s ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .wrap {
+      width: min(1160px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    section[id] {
+      scroll-margin-top: 92px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(244, 240, 230, 0.88);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      min-height: 72px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      color: var(--white);
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      line-height: 1;
+      background: var(--deep);
+      border-radius: 11px 11px 11px 3px;
+    }
+
+    .brand small {
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .nav-links a {
+      padding: 8px 13px;
+      color: #304b4b;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 999px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--deep);
+      background: rgba(18, 59, 60, 0.08);
+    }
+
+    .nav-links a.nav-github {
+      color: var(--white);
+      background: var(--deep);
+    }
+
+    .nav-links a.nav-github:hover {
+      color: var(--white);
+      background: var(--deep-2);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 86px 0 52px;
+    }
+
+    .hero::after {
+      position: absolute;
+      top: 112px;
+      right: -135px;
+      z-index: -1;
+      width: 390px;
+      height: 390px;
+      content: "";
+      border: 1px solid rgba(18, 59, 60, 0.1);
+      border-radius: 50%;
+      box-shadow: 0 0 0 48px rgba(18, 59, 60, 0.025), 0 0 0 96px rgba(18, 59, 60, 0.02);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.16fr) minmax(330px, 0.84fr);
+      gap: 58px;
+      align-items: center;
+    }
+
+    .eyebrow,
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      color: var(--accent-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.17em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before,
+    .section-kicker::before {
+      width: 30px;
+      height: 2px;
+      content: "";
+      background: currentColor;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--serif);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .hero h1 {
+      max-width: 720px;
+      margin-bottom: 24px;
+      font-size: clamp(2.8rem, 5.9vw, 5.35rem);
+      letter-spacing: -0.045em;
+    }
+
+    .hero h1 em {
+      position: relative;
+      color: var(--accent);
+      font-style: normal;
+      white-space: nowrap;
+    }
+
+    .hero h1 em::after {
+      position: absolute;
+      right: 0;
+      bottom: -7px;
+      left: 3px;
+      height: 8px;
+      content: "";
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='8' viewBox='0 0 180 8'%3E%3Cpath d='M2 5.8C40 1.7 80 1.7 178 4.6' fill='none' stroke='%23cf6a3a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+      opacity: 0.65;
+    }
+
+    .hero-lead {
+      max-width: 650px;
+      margin-bottom: 30px;
+      color: #334e4e;
+      font-size: clamp(1.02rem, 1.4vw, 1.16rem);
+      line-height: 1.9;
+    }
+
+    .hero-lead strong {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 11px 21px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-decoration: none;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: var(--white);
+      background: var(--deep);
+      box-shadow: 0 10px 26px rgba(18, 59, 60, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--deep-2);
+      box-shadow: 0 14px 30px rgba(18, 59, 60, 0.25);
+    }
+
+    .btn-ghost {
+      color: var(--deep);
+      background: rgba(255, 253, 248, 0.55);
+      border-color: rgba(18, 59, 60, 0.22);
+    }
+
+    .btn-ghost:hover {
+      background: var(--white);
+      border-color: rgba(18, 59, 60, 0.45);
+    }
+
+    .btn-arrow {
+      font-size: 1.08em;
+      line-height: 1;
+    }
+
+    .hero-note {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .hero-note span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-note span::before {
+      width: 6px;
+      height: 6px;
+      content: "";
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .hero-visual {
+      position: relative;
+      isolation: isolate;
+      max-width: 455px;
+      margin-left: auto;
+      padding: 16px 0 58px;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      padding: 25px 26px 24px;
+      color: var(--white);
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(145deg, #174849, #0b2c2e 72%);
+      background-size: 28px 28px, 28px 28px, 100% 100%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 32px 32px 32px 8px;
+      box-shadow: 0 30px 70px rgba(11, 44, 46, 0.26);
+      transform: rotate(1.5deg);
+    }
+
+    .hero-card::before {
+      position: absolute;
+      top: -110px;
+      right: -95px;
+      width: 250px;
+      height: 250px;
+      content: "";
+      background: radial-gradient(circle, rgba(207, 106, 58, 0.45), rgba(207, 106, 58, 0) 68%);
+      border-radius: 50%;
+    }
+
+    .card-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      color: rgba(255, 253, 248, 0.64);
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .sequence-chart {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 4px 0 2px;
+    }
+
+    .formula-strip {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 4px 0 18px;
+    }
+
+    .formula-strip span {
+      display: grid;
+      min-height: 46px;
+      place-items: center;
+      font-family: "Cambria Math", "STIX Two Math", Georgia, serif;
+      font-size: 1.16rem;
+      font-style: italic;
+      background: rgba(255, 253, 248, 0.07);
+      border: 1px solid rgba(255, 253, 248, 0.12);
+      border-radius: 12px;
+    }
+
+    .hero-card-caption {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: rgba(255, 253, 248, 0.77);
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
+    .float-badge {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 15px;
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.35;
+      background: var(--white);
+      border: 1px solid rgba(16, 42, 43, 0.08);
+      border-radius: 15px;
+      box-shadow: 0 14px 36px rgba(16, 42, 43, 0.16);
+    }
+
+    .float-badge strong {
+      display: block;
+      color: var(--accent-dark);
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      line-height: 1;
+    }
+
+    .float-badge small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.67rem;
+      font-weight: 600;
+    }
+
+    .float-badge.badge-left {
+      top: 92px;
+      left: -34px;
+      transform: rotate(-3deg);
+    }
+
+    .float-badge.badge-right {
+      right: -20px;
+      bottom: 5px;
+      transform: rotate(2.5deg);
+    }
+
+    .check {
+      display: grid;
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      color: var(--white);
+      font-size: 0.84rem;
+      background: var(--deep);
+      border-radius: 50%;
+    }
+
+    .stats {
+      padding: 8px 0 86px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.58);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 36px rgba(16, 42, 43, 0.05);
+    }
+
+    .stat {
+      position: relative;
+      padding: 26px 26px 24px;
+    }
+
+    .stat + .stat::before {
+      position: absolute;
+      top: 25px;
+      bottom: 25px;
+      left: 0;
+      width: 1px;
+      content: "";
+      background: var(--line);
+    }
+
+    .stat-value {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--deep);
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 3vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+    }
+
+    .stat-value .unit {
+      margin-left: 3px;
+      color: var(--accent-dark);
+      font-family: var(--sans);
+      font-size: 0.42em;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .stat-label {
+      display: block;
+      color: var(--ink);
+      font-size: 0.89rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .stat-detail {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.55;
+    }
+
+    .section {
+      padding: 20px 0 96px;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(300px, 0.58fr);
+      gap: 56px;
+      align-items: end;
+      margin-bottom: 38px;
+    }
+
+    .section-head h2 {
+      margin-bottom: 0;
+      font-size: clamp(2rem, 3.8vw, 3.35rem);
+      letter-spacing: -0.035em;
+    }
+
+    .section-head p {
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.85;
+    }
+
+    .outcome-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .outcome {
+      position: relative;
+      display: flex;
+      grid-column: span 4;
+      flex-direction: column;
+      min-height: 300px;
+      padding: 26px 26px 24px;
+      overflow: hidden;
+      background: rgba(255, 253, 248, 0.74);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(16, 42, 43, 0.045);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .outcome:hover {
+      border-color: rgba(18, 59, 60, 0.26);
+      box-shadow: 0 20px 48px rgba(16, 42, 43, 0.09);
+      transform: translateY(-4px);
+    }
+
+    .outcome.featured {
+      grid-column: span 6;
+      min-height: 330px;
+      padding: 30px 30px 26px;
+    }
+
+    .outcome.featured:first-child {
+      background:
+        radial-gradient(circle at 95% 0%, rgba(207, 106, 58, 0.17), transparent 15rem),
+        rgba(255, 253, 248, 0.86);
+    }
+
+    .outcome.featured:nth-child(2) {
+      background:
+        radial-gradient(circle at 100% 100%, rgba(18, 59, 60, 0.13), transparent 17rem),
+        rgba(255, 253, 248, 0.78);
+    }
+
+    .outcome-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      color: var(--deep);
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      background: rgba(18, 59, 60, 0.075);
+      border-radius: 999px;
+    }
+
+    .tag.warm {
+      color: var(--accent-dark);
+      background: rgba(207, 106, 58, 0.11);
+    }
+
+    .outcome-no {
+      color: rgba(16, 42, 43, 0.24);
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .outcome h3 {
+      margin-bottom: 11px;
+      font-size: clamp(1.3rem, 2vw, 1.68rem);
+      letter-spacing: -0.025em;
+    }
+
+    .outcome p {
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 0.89rem;
+      line-height: 1.78;
+    }
+
+    .outcome-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: auto 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .outcome-meta li {
+      padding: 3px 9px;
+      color: #506463;
+      font-size: 0.7rem;
+      font-weight: 700;
+      line-height: 1.5;
+      background: rgba(16, 42, 43, 0.045);
+      border-radius: 7px;
+    }
+
+    .outcome-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 15px;
+    }
+
+    .outcome-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--deep);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration-color: rgba(18, 59, 60, 0.3);
+      text-underline-offset: 4px;
+      transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+
+    .outcome-links a:hover {
+      color: var(--accent-dark);
+      text-decoration-color: var(--accent-dark);
+    }
+
+    .outcome-links a.primary-link {
+      padding: 8px 14px;
+      color: var(--white);
+      text-decoration: none;
+      background: var(--deep);
+      border-radius: 999px;
+    }
+
+    .outcome-links a.primary-link:hover {
+      color: var(--white);
+      background: var(--deep-2);
+    }
+
+    .findings-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .finding-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .finding {
+      padding: 24px 22px 22px;
+      background: rgba(255, 253, 248, 0.66);
+      border: 1px solid var(--line);
+      border-radius: 19px;
+    }
+
+    .finding strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--deep);
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+
+    .finding h3 {
+      margin-bottom: 7px;
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .finding p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.7;
+    }
+
+    .chart-card {
+      padding: 28px 28px 24px;
+      color: var(--white);
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        var(--deep);
+      background-size: 30px 30px, 30px 30px, 100% 100%;
+      border-radius: 26px;
+      box-shadow: 0 22px 56px rgba(18, 59, 60, 0.18);
+    }
+
+    .chart-card h3 {
+      margin-bottom: 6px;
+      font-size: 1.48rem;
+      letter-spacing: -0.02em;
+    }
+
+    .chart-subtitle {
+      margin-bottom: 22px;
+      color: rgba(255, 253, 248, 0.62);
+      font-size: 0.78rem;
+      line-height: 1.65;
+    }
+
+    .chart-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .chart-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(92px, 0.8fr) 31px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .chart-label {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      min-width: 0;
+      font-size: 0.79rem;
+      line-height: 1.45;
+    }
+
+    .chart-label .code {
+      flex: 0 0 auto;
+      color: #e7a477;
+      font-family: Georgia, serif;
+      font-size: 0.69rem;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .chart-track {
+      position: relative;
+      height: 9px;
+      overflow: hidden;
+      background: rgba(255, 253, 248, 0.1);
+      border-radius: 999px;
+    }
+
+    .chart-track span {
+      display: block;
+      width: var(--v);
+      height: 100%;
+      background: linear-gradient(90deg, #e28a59, #f0b281);
+      border-radius: inherit;
+    }
+
+    .chart-list strong {
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-size: 0.94rem;
+      line-height: 1;
+      text-align: right;
+    }
+
+    .chart-note {
+      margin: 20px 0 0;
+      padding-top: 15px;
+      color: rgba(255, 253, 248, 0.56);
+      font-size: 0.7rem;
+      line-height: 1.65;
+      border-top: 1px solid rgba(255, 253, 248, 0.13);
+    }
+
+    .path {
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 86% 12%, rgba(207, 106, 58, 0.22), transparent 24rem),
+        linear-gradient(140deg, #123b3c, #0a2729 72%);
+    }
+
+    .path::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      content: "";
+      background-image: radial-gradient(rgba(255, 255, 255, 0.13) 0.7px, transparent 0.7px);
+      background-size: 20px 20px;
+      opacity: 0.35;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 70%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 70%);
+    }
+
+    .path .wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .path .section-kicker {
+      color: #e7a477;
+    }
+
+    .path .section-head h2 {
+      color: var(--white);
+    }
+
+    .path .section-head p {
+      color: rgba(255, 253, 248, 0.66);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 0 0 32px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .step {
+      position: relative;
+      min-height: 190px;
+      padding: 23px 22px 21px;
+      background: rgba(255, 253, 248, 0.055);
+      border: 1px solid rgba(255, 253, 248, 0.12);
+      border-radius: 19px;
+      backdrop-filter: blur(2px);
+    }
+
+    .step-no {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 29px;
+      color: #e7a477;
+      font-family: Georgia, serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .step-no::after {
+      width: 24px;
+      height: 1px;
+      content: "";
+      background: currentColor;
+      opacity: 0.65;
+    }
+
+    .step h3 {
+      margin-bottom: 8px;
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .step p {
+      margin-bottom: 0;
+      color: rgba(255, 253, 248, 0.61);
+      font-size: 0.79rem;
+      line-height: 1.72;
+    }
+
+    .path-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 22px;
+      background: rgba(255, 253, 248, 0.06);
+      border: 1px solid rgba(255, 253, 248, 0.12);
+      border-radius: 18px;
+    }
+
+    .path-footer p {
+      max-width: 700px;
+      margin: 0;
+      color: rgba(255, 253, 248, 0.7);
+      font-size: 0.83rem;
+      line-height: 1.7;
+    }
+
+    .btn-light {
+      flex: 0 0 auto;
+      color: var(--deep);
+      background: var(--white);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+    }
+
+    .btn-light:hover {
+      background: #fff;
+    }
+
+    .reading-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .reading-card {
+      padding: 25px 24px 23px;
+      background: rgba(255, 253, 248, 0.66);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+    }
+
+    .reading-index {
+      display: inline-grid;
+      width: 32px;
+      height: 32px;
+      margin-bottom: 21px;
+      place-items: center;
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .reading-card h3 {
+      margin-bottom: 9px;
+      font-family: var(--sans);
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .reading-card p {
+      margin-bottom: 15px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.75;
+    }
+
+    .reading-card a {
+      color: var(--deep);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-decoration-color: rgba(18, 59, 60, 0.3);
+      text-underline-offset: 4px;
+    }
+
+    .reading-card a:hover {
+      color: var(--accent-dark);
+      text-decoration-color: var(--accent-dark);
+    }
+
+    .site-footer {
+      padding: 34px 0 44px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px 30px;
+    }
+
+    .footer-grid p {
+      max-width: 720px;
+      margin-bottom: 7px;
+      line-height: 1.75;
+    }
+
+    .footer-grid p:last-child {
+      margin-bottom: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-weight: 700;
+    }
+
+    .footer-links a {
+      color: var(--deep);
+      text-decoration-color: rgba(18, 59, 60, 0.3);
+      text-underline-offset: 4px;
+    }
+
+    @media (max-width: 1020px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(310px, 0.76fr);
+        gap: 36px;
+      }
+
+      .float-badge.badge-left {
+        left: -12px;
+      }
+
+      .float-badge.badge-right {
+        right: -5px;
+      }
+
+      .section-head {
+        gap: 34px;
+      }
+
+      .finding-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        padding-top: 64px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        max-width: 730px;
+      }
+
+      .hero-visual {
+        width: min(100%, 455px);
+        margin: 8px auto 0;
+      }
+
+      .stats {
+        padding-bottom: 72px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stat:nth-child(3)::before {
+        display: none;
+      }
+
+      .stat:nth-child(n + 3) {
+        border-top: 1px solid var(--line);
+      }
+
+      .section-head {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .section-head p {
+        max-width: 680px;
+      }
+
+      .outcome.featured,
+      .outcome {
+        grid-column: span 6;
+      }
+
+      .outcome:last-child {
+        grid-column: span 12;
+        min-height: 270px;
+      }
+
+      .findings-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .finding-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .reading-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: min(100% - 28px, 1160px);
+      }
+
+      .nav {
+        min-height: 64px;
+        gap: 12px;
+      }
+
+      .brand small,
+      .nav-optional {
+        display: none;
+      }
+
+      .nav-links {
+        gap: 2px;
+      }
+
+      .nav-links a {
+        padding: 7px 10px;
+        font-size: 0.8rem;
+      }
+
+      .hero {
+        padding: 44px 0 34px;
+      }
+
+      .hero h1 {
+        margin-bottom: 19px;
+        font-size: clamp(2.65rem, 15vw, 4.25rem);
+      }
+
+      .hero-lead {
+        font-size: 0.98rem;
+        line-height: 1.82;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+      }
+
+      .hero-actions .btn {
+        flex: 1 1 auto;
+      }
+
+      .hero-card {
+        padding: 21px 19px 20px;
+        border-radius: 26px 26px 26px 7px;
+      }
+
+      .float-badge {
+        padding: 9px 11px;
+      }
+
+      .float-badge.badge-left {
+        top: 59px;
+        left: -7px;
+      }
+
+      .float-badge.badge-right {
+        right: -4px;
+        bottom: 1px;
+      }
+
+      .float-badge strong {
+        font-size: 1.05rem;
+      }
+
+      .stats {
+        padding-bottom: 58px;
+      }
+
+      .stat {
+        padding: 21px 18px 19px;
+      }
+
+      .stat + .stat::before {
+        top: 21px;
+        bottom: 21px;
+      }
+
+      .stat:nth-child(3)::before {
+        display: block;
+      }
+
+      .section {
+        padding-bottom: 68px;
+      }
+
+      .section-head {
+        margin-bottom: 27px;
+      }
+
+      .outcome-grid {
+        gap: 14px;
+      }
+
+      .outcome.featured,
+      .outcome,
+      .outcome:last-child {
+        grid-column: span 12;
+        min-height: 0;
+        padding: 23px 21px 21px;
+      }
+
+      .outcome-meta {
+        margin-top: 2px;
+      }
+
+      .finding-list {
+        grid-template-columns: 1fr;
+      }
+
+      .chart-card {
+        padding: 23px 18px 21px;
+      }
+
+      .chart-list li {
+        grid-template-columns: minmax(0, 1.25fr) minmax(62px, 0.65fr) 27px;
+        gap: 8px;
+      }
+
+      .chart-label {
+        font-size: 0.73rem;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        min-height: 0;
+        padding: 21px 20px;
+      }
+
+      .step-no {
+        margin-bottom: 18px;
+      }
+
+      .path-footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="专题 10 数列研究，返回顶部">
+        <span class="brand-mark" aria-hidden="true">数</span>
+        <span>专题 10 · 数列 <small>Research</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#outcomes">成果</a>
+        <a href="#findings">核心发现</a>
+        <a class="nav-optional" href="#research-path">研究路径</a>
+        <a class="nav-optional" href="#reading-guide">使用建议</a>
+        <a class="nav-github" href="https://github.com/df-clouds/gaokao_research" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">2022—2026 · 高考数学真题研究</p>
+          <h1>把数列，<br>拆解成<em>方法</em>。</h1>
+          <p class="hero-lead">从 12 页原卷到 <strong>64 道真题分类精解</strong>、<strong>169 个方法题次</strong>与 <strong>25 项程序核验</strong>。不只给出答案，更记录每道题为什么这样想、方法如何分布，以及结论怎样被复核。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="topics/10-sequences/01-complete-solutions.pdf">打开完整解答 <span class="btn-arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="topics/10-sequences/02-method-statistics.html">先看方法报告</a>
+          </div>
+          <p class="hero-note">
+            <span>4 个考点</span>
+            <span>9 份成果文件</span>
+            <span>PDF / HTML / Markdown / CSV / TXT</span>
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card" aria-hidden="true">
+            <div class="card-top">
+              <span>Sequence / 10</span>
+              <span>Evidence → Insight</span>
+            </div>
+            <svg class="sequence-chart" viewBox="0 0 420 250" role="presentation">
+              <defs>
+                <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#e58c5b" stop-opacity="0.34"/>
+                  <stop offset="1" stop-color="#e58c5b" stop-opacity="0"/>
+                </linearGradient>
+                <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="5" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              <g opacity="0.2" stroke="#fffdf8" stroke-width="1">
+                <path d="M20 50H400M20 100H400M20 150H400M20 200H400"/>
+                <path d="M70 24V224M130 24V224M190 24V224M250 24V224M310 24V224M370 24V224"/>
+              </g>
+              <path d="M28 220C78 216 106 193 143 173C179 154 204 152 239 122C279 87 316 78 393 40L393 232L28 232Z" fill="url(#area)"/>
+              <path d="M28 220C78 216 106 193 143 173C179 154 204 152 239 122C279 87 316 78 393 40" fill="none" stroke="#f3b181" stroke-width="3" stroke-linecap="round"/>
+              <g fill="#f5be93" filter="url(#glow)">
+                <circle cx="28" cy="220" r="5"/>
+                <circle cx="78" cy="211" r="5"/>
+                <circle cx="143" cy="173" r="5"/>
+                <circle cx="204" cy="145" r="5"/>
+                <circle cx="270" cy="93" r="5"/>
+                <circle cx="326" cy="72" r="5"/>
+                <circle cx="393" cy="40" r="6"/>
+              </g>
+              <g fill="rgba(255,253,248,0.55)" font-family="Georgia, serif" font-size="12">
+                <text x="20" y="244">n</text>
+                <text x="386" y="26">aₙ</text>
+              </g>
+            </svg>
+            <div class="formula-strip">
+              <span>aₙ</span><span>Sₙ</span><span>d</span><span>q</span>
+            </div>
+            <p class="hero-card-caption">从真题中提取结构，让方法可见、证据可查、结论可复核。</p>
+          </div>
+          <div class="float-badge badge-left" aria-hidden="true">
+            <span class="check">✓</span>
+            <span><strong>25 / 25</strong><small>关键结果程序核验</small></span>
+          </div>
+          <div class="float-badge badge-right" aria-hidden="true">
+            <span><strong>169</strong><small>方法题次 · 平均 2.64 / 题</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="专题核心数据">
+      <div class="wrap stats-grid">
+        <div class="stat">
+          <span class="stat-value">64<span class="unit">题</span></span>
+          <span class="stat-label">2022—2026 高考真题</span>
+          <span class="stat-detail">17 等差 · 18 等比 · 14 求和 · 15 综合</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">169<span class="unit">次</span></span>
+          <span class="stat-label">方法题次</span>
+          <span class="stat-detail">一题可多标签，平均每题 2.64 次</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">70.3<span class="unit">%</span></span>
+          <span class="stat-label">基本量或公式直用</span>
+          <span class="stat-detail">45 / 64 题至少使用 M1 或 M2</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">25 / 25</span>
+          <span class="stat-label">关键结果程序核验通过</span>
+          <span class="stat-detail">覆盖计数、方程、求和、递推与范围</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="outcomes">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">01 / Research outputs</p>
+            <h2>五组成果，一条完整证据链。</h2>
+          </div>
+          <p>可以按“方法报告 → 逐题索引 → 完整解答”的顺序阅读，也可以直接打开 73 页 PDF 或搜索网页版。所有文件均可单独下载。</p>
+        </div>
+
+        <div class="outcome-grid">
+          <article class="outcome featured">
+            <div class="outcome-top">
+              <span class="tag warm">Full solutions</span>
+              <span class="outcome-no">01</span>
+            </div>
+            <h3>2022—2026 高考真题分类精解</h3>
+            <p>按四个考点逐题整理“原题—答案—解析—方法标签—关键思路”，共 73 页。包含全卷答案速查、易错提醒，以及原卷与通行版本表述差异的说明。</p>
+            <ul class="outcome-meta">
+              <li>64 题完整解析</li>
+              <li>73 页 PDF</li>
+              <li>可搜索 HTML</li>
+            </ul>
+            <div class="outcome-links">
+              <a class="primary-link" href="topics/10-sequences/01-complete-solutions.pdf">打开 PDF <span aria-hidden="true">↗</span></a>
+              <a href="topics/10-sequences/01-complete-solutions.html">HTML 网页版</a>
+              <a href="topics/10-sequences/01-complete-solutions.md">Markdown 源稿</a>
+            </div>
+          </article>
+
+          <article class="outcome featured">
+            <div class="outcome-top">
+              <span class="tag">Method report</span>
+              <span class="outcome-no">02</span>
+            </div>
+            <h3>方法统计与命题规律</h3>
+            <p>把 19 类方法标签还原成一张结构图：哪些方法是主线，四个考点的方法画像有何差异，重复考查的陷阱在哪里，以及后两节为何越来越像“证明题”。</p>
+            <ul class="outcome-meta">
+              <li>12 页报告</li>
+              <li>方法族结构</li>
+              <li>命题趋势与易错点</li>
+            </ul>
+            <div class="outcome-links">
+              <a class="primary-link" href="topics/10-sequences/02-method-statistics.html">在线阅读 <span aria-hidden="true">↗</span></a>
+              <a href="topics/10-sequences/02-method-statistics.pdf">PDF 下载</a>
+              <a href="topics/10-sequences/02-method-statistics.md">Markdown</a>
+            </div>
+          </article>
+
+          <article class="outcome">
+            <div class="outcome-top">
+              <span class="tag">Index</span>
+              <span class="outcome-no">03</span>
+            </div>
+            <h3>64 题逐题方法索引</h3>
+            <p>一行一题，包含考点、题号、题型、答案、方法代码、关键思路与来源，适合按方法筛选或纳入自己的错题系统。</p>
+            <ul class="outcome-meta">
+              <li>64 行记录</li>
+              <li>UTF-8 CSV</li>
+            </ul>
+            <div class="outcome-links">
+              <a class="primary-link" href="topics/10-sequences/03-question-method-index.csv" download>下载 CSV <span aria-hidden="true">↓</span></a>
+            </div>
+          </article>
+
+          <article class="outcome">
+            <div class="outcome-top">
+              <span class="tag">Process</span>
+              <span class="outcome-no">04</span>
+            </div>
+            <h3>研究路径与证据链</h3>
+            <p>完整记录从 12 页原卷页面图像、逐页转录、四路并行求解，到统一方法标签、程序核验和修正轨迹的六个阶段。</p>
+            <ul class="outcome-meta">
+              <li>6 阶段路径</li>
+              <li>修正轨迹</li>
+            </ul>
+            <div class="outcome-links">
+              <a class="primary-link" href="topics/10-sequences/05-research-path.html">查看研究路径 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="outcome">
+            <div class="outcome-top">
+              <span class="tag">Verification</span>
+              <span class="outcome-no">05</span>
+            </div>
+            <h3>关键结果程序核验记录</h3>
+            <p>逐项列出 25 个 PASS 检查，覆盖分组穷举、方程求解、子集和、求和公式、组合计数、矩阵最大值、递推唯一性与参数范围。</p>
+            <ul class="outcome-meta">
+              <li>25 / 25 PASS</li>
+              <li>可追溯检查项</li>
+            </ul>
+            <div class="outcome-links">
+              <a class="primary-link" href="topics/10-sequences/04-verification-record.txt">查看核验记录 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="findings">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">02 / Key findings</p>
+            <h2>基础分与方法分，差在哪里？</h2>
+          </div>
+          <p>统计以“题”为单位：某题实质用到某方法记 1 次，同题重复使用不重复计数；一题可以同时进入多个方法标签。</p>
+        </div>
+
+        <div class="findings-wrap">
+          <div class="finding-list">
+            <article class="finding">
+              <strong>70.3%</strong>
+              <h3>基本量 + 公式直用是绝对主线</h3>
+              <p>45 / 64 题至少使用 M1 或 M2。设基本量、列方程、代公式，仍是大多数题的第一反应。</p>
+            </article>
+            <article class="finding">
+              <strong>52.1%</strong>
+              <h3>基础运算与性质贡献过半方法题次</h3>
+              <p>方法族 A 包含 M1—M4，合计 88 个题次，覆盖 50 / 64 题（78.1%）。</p>
+            </article>
+            <article class="finding">
+              <strong>71.4%</strong>
+              <h3>数列求和的考法高度集中</h3>
+              <p>考点 03 有 10 / 14 题使用至少一种求和技术，重点是错位相减、分组求和与并项求和。</p>
+            </article>
+            <article class="finding">
+              <strong>7 / 15</strong>
+              <h3>压轴题从“算”转向“证”</h3>
+              <p>考点 04 中，充要条件、反证、反例与逻辑推理出现在 7 道题里；放缩估值与组合构造紧随其后。</p>
+            </article>
+          </div>
+
+          <div class="chart-card">
+            <h3>高频方法 TOP 10</h3>
+            <p class="chart-subtitle">纵向为方法题次（同一题可多标签）。条形长度按最高值 33 归一化。</p>
+            <ol class="chart-list">
+              <li>
+                <span class="chart-label"><span class="code">M2</span><span>通项与前 n 项和公式直用</span></span>
+                <span class="chart-track" aria-hidden="true"><span style="--v: 100%"></span></span>
+                <strong>33</strong>
+              </li>
+              <li>
+                <span class="chart-label"><span class="code">M1</span><span>基本量方程法</span></span>
+                <span class="chart-track" aria-hidden="true"><span style="--v: 90.9%"></span></span>
+                <strong>30</strong>
+              </li>
+              <li>
+                <span class="chart-label"><span class="code">M3</span><span>下标和、中项与奇偶项性质</span></span>
+                <span class="chart-track" aria-hidden="true"><span style="--v: 45.5%"></span></span>
+                <strong>15</strong>
+              </li>
+              <li>
+                <span class="chart-label"><span class="code">M15</span><span>分类讨论</span></span>
+                <span class="chart-track" aria-hidden="true"><span style="--v: 39.4%"></span></span>
+                <strong>13</strong>
+              </li>
+              <li>
+                <span class="chart-label"><span class="code">M13</span><span>放缩、夹逼与估值</span></span>
+                <span class="chart-track" aria-hidden="true"><span style="--v: 33.3%"></span></span>
+                <strong>11</strong>
+              </li>
+              <li>
+                <span class="chart-label"><span class="code">M14</span><span>函数、导数、单调性与凸性</span></span>
+                <span class="chart-track" aria-hidden="true"><span style="--v: 30.3%"></span></span>
+                <strong>10</strong>
+              </li>
+              <li>
+                <span class="chart-label"><span class="code">M17</span><span>计数、集合、概率与组合构造</span></span>
+                <span class="chart-track" aria-hidden="true"><span style="--v: 30.3%"></span></span>
+                <strong>10</strong>
+              </li>
+              <li>
+                <span class="chart-label"><span class="code">M19</span><span>充要条件、反证与逻辑推理</span></span>
+                <span class="chart-track" aria-hidden="true"><span style="--v: 30.3%"></span></span>
+                <strong>10</strong>
+              </li>
+              <li>
+                <span class="chart-label"><span class="code">M4</span><span>Sₙ 与 aₙ 互化</span></span>
+                <span class="chart-track" aria-hidden="true"><span style="--v: 30.3%"></span></span>
+                <strong>10</strong>
+              </li>
+              <li>
+                <span class="chart-label"><span class="code">M8</span><span>错位相减法</span></span>
+                <span class="chart-track" aria-hidden="true"><span style="--v: 18.2%"></span></span>
+                <strong>6</strong>
+              </li>
+            </ol>
+            <p class="chart-note">口径说明：全卷方法题次共 169 个；“M11 倒序相加法”在本卷为 0 题，仍保留在方法体系中。本统计是对解答过程的结构化复盘，不是官方评分标准。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section path" id="research-path">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">03 / Research path</p>
+            <h2>答案之外，把“怎么验证”也写下来。</h2>
+          </div>
+          <p>先以页面图像重建题面，再求解、复核、统计和修正。每个关键判断都尽量留下可以回看的证据，而不是只凭“答案看起来像”。</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-no">STEP 01 · 取证</span>
+            <h3>原卷定位与问题识别</h3>
+            <p>定位 12 页原卷，发现文字层存在自定义字体乱码，因此不把直接文本抽取结果作为题面证据。</p>
+          </li>
+          <li class="step">
+            <span class="step-no">STEP 02 · 重建</span>
+            <h3>逐页图像转录</h3>
+            <p>将原卷渲染为 180 dpi 页面图像，逐题核对题干、公式、选项、图表与下标，识别出 4 个考点、64 道题。</p>
+          </li>
+          <li class="step">
+            <span class="step-no">STEP 03 · 求解</span>
+            <h3>四路并行与合并</h3>
+            <p>按考点拆分求解，每题产出“原题—答案—详细解析—方法标签—关键思路”，中断子任务由主流程补齐。</p>
+          </li>
+          <li class="step">
+            <span class="step-no">STEP 04 · 复核</span>
+            <h3>统一方法与程序核验</h3>
+            <p>统一 19 类方法标签，用 Python 对分组穷举、解方程、子集和、组合计数、递推唯一性等做 25 项核验。</p>
+          </li>
+          <li class="step">
+            <span class="step-no">STEP 05 · 提炼</span>
+            <h3>频次统计与命题画像</h3>
+            <p>按题计次、一题可多标签，得到 169 个方法题次，并归纳高频方法、考点差异、命题趋势与易错点。</p>
+          </li>
+          <li class="step">
+            <span class="step-no">STEP 06 · 交付</span>
+            <h3>多格式汇总</h3>
+            <p>输出 73 页完整解答、12 页方法报告、64 行 CSV 索引、核验记录，以及 HTML / Markdown 源稿。</p>
+          </li>
+        </ol>
+
+        <div class="path-footer">
+          <p>路径文件还记录了影响正确性的关键判断、原卷细节差异和修正轨迹。例如：考点 02 第 13 题的原卷表述与 2024 年北京卷通行版本不同，报告在保留原卷信息的同时说明了答案为何不变。</p>
+          <a class="btn btn-light" href="topics/10-sequences/05-research-path.html">打开完整研究路径 <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reading-guide">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">04 / Reading guide</p>
+            <h2>建议这样使用这套成果。</h2>
+          </div>
+          <p>先建立方法地图，再回到题目本身。对二轮复习，最有价值的不是把 64 道题再做一遍，而是看清每题“为什么想到这个方法”。</p>
+        </div>
+
+        <div class="reading-grid">
+          <article class="reading-card">
+            <span class="reading-index">01</span>
+            <h3>先看全局：方法报告</h3>
+            <p>用 12 页报告建立方法地图，先抓住基本量、公式直用、求和变形、分类讨论与放缩这几条主线。</p>
+            <a href="topics/10-sequences/02-method-statistics.html">阅读方法统计 →</a>
+          </article>
+          <article class="reading-card">
+            <span class="reading-index">02</span>
+            <h3>再定位：逐题索引</h3>
+            <p>在 CSV 中按方法代码、考点或题型筛选，把“高频方法”转换成一组可以专项训练的具体题目。</p>
+            <a href="topics/10-sequences/03-question-method-index.csv" download>下载逐题索引 →</a>
+          </article>
+          <article class="reading-card">
+            <span class="reading-index">03</span>
+            <h3>最后二刷：完整解答</h3>
+            <p>先独立重做，再对照解析中的方法标签与关键思路。重点关注易错点清单和 24 道建议二刷的重点题。</p>
+            <a href="topics/10-sequences/01-complete-solutions.pdf">打开完整解答 →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p><strong>专题 10 · 数列</strong>｜2022—2026 高考数学真题研究。方法频次是对解答过程的结构化复盘，不是官方评分标准；程序核验补充人工复核，不替代完整证明审查。</p>
+        <p>© 2026 gaokao_research · 持续整理中</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/df-clouds/gaokao_research" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="topics/10-sequences/README.md">成果包说明</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

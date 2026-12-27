@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>专题10 数列 · 研究路径</title>
+<style>
+  :root{
+    --navy:#0f2f5b; --blue:#1d4ed8; --sky:#eaf2fb; --line:#d6e4f5;
+    --ink:#1f2937; --muted:#64748b; --bg:#f5f8fc; --card:#ffffff;
+    --green:#047857; --green-bg:#ecfdf5; --amber:#92400e; --amber-bg:#fffbeb;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+    line-height:1.75; font-size:15px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 60px}
+  header.hero{
+    background:linear-gradient(135deg,#0b2545 0%,#123c73 55%,#1d4ed8 100%);
+    color:#fff;border-radius:24px;padding:46px 48px 40px;position:relative;overflow:hidden;
+    box-shadow:0 24px 60px rgba(15,47,91,.22);
+  }
+  header.hero::after{
+    content:"";position:absolute;right:-80px;top:-100px;width:360px;height:360px;border-radius:50%;
+    background:radial-gradient(circle,rgba(96,165,250,.55),rgba(96,165,250,0) 68%);
+  }
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:700;color:#bfdbfe;margin-bottom:14px}
+  h1{font-size:44px;line-height:1.25;margin:0 0 12px;letter-spacing:.02em}
+  .subtitle{font-size:17px;color:#dbeafe;margin:0;max-width:920px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;position:relative;z-index:1}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;
+    text-decoration:none;font-weight:700;font-size:13.5px;border:1px solid rgba(255,255,255,.35);
+    color:#fff;background:rgba(255,255,255,.08);transition:.2s;
+  }
+  .btn:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
+  .btn.primary{background:#fff;color:#123c73;border-color:#fff}
+  .btn.primary:hover{background:#eff6ff}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:-22px 20px 34px;position:relative;z-index:2}
+  .stat{
+    background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px 18px 15px;
+    box-shadow:0 12px 30px rgba(15,47,91,.08);
+  }
+  .stat b{display:block;font-size:30px;line-height:1.1;color:var(--navy);letter-spacing:-.01em}
+  .stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:7px}
+  .section{margin-top:34px}
+  .section-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:14px}
+  .section-head .no{
+    width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;
+    font-weight:800;font-size:15px;flex:none;box-shadow:0 8px 18px rgba(29,78,216,.22)
+  }
+  .section-head h2{font-size:23px;margin:0;color:var(--navy);letter-spacing:.01em}
+  .section-head p{margin:0 0 2px;color:var(--muted);font-size:13.5px}
+  .card{background:var(--card);border:1px solid #e2e8f0;border-radius:18px;padding:22px 24px;box-shadow:0 10px 26px rgba(15,47,91,.05)}
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{
+    position:relative;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px 20px 18px;
+    box-shadow:0 8px 22px rgba(15,47,91,.05);overflow:hidden;
+  }
+  .step::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#60a5fa,#1d4ed8)}
+  .step .tag{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--blue);text-transform:uppercase}
+  .step h3{margin:7px 0 8px;font-size:17px;color:var(--navy)}
+  .step p{margin:0;color:#475569;font-size:13.8px}
+  .step .arrow{
+    position:absolute;right:14px;top:14px;color:#bfdbfe;font-size:20px;font-weight:700
+  }
+  .two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+  .list{margin:0;padding:0;list-style:none}
+  .list li{padding:12px 0;border-bottom:1px dashed #e2e8f0;display:flex;gap:11px;align-items:flex-start}
+  .list li:last-child{border-bottom:none;padding-bottom:0}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:9px;flex:none;box-shadow:0 0 0 4px #dbeafe}
+  .list b{color:var(--navy)}
+  .note{
+    background:var(--amber-bg);border:1px solid #fde68a;border-radius:14px;padding:14px 16px;color:#78350f;font-size:13.5px
+  }
+  .ok{
+    background:var(--green-bg);border:1px solid #a7f3d0;border-radius:14px;padding:14px 16px;color:#065f46;font-size:13.5px
+  }
+  .code{
+    font-family:Consolas,"Cascadia Mono",monospace;background:#f1f5f9;border:1px solid #e2e8f0;
+    padding:2px 6px;border-radius:5px;font-size:.92em;color:#0f172a
+  }
+  table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+  th{background:var(--sky);color:#123c73;text-align:left;padding:10px 12px;border:1px solid #bfdbfe}
+  td{padding:10px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fbfdff}
+  .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+  .pill.green{background:#dcfce7;color:#166534}
+  .pill.amber{background:#fef3c7;color:#92400e}
+  .pill.blue{background:#dbeafe;color:#1e40af}
+  .links{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .link-card{
+    display:flex;gap:13px;align-items:flex-start;text-decoration:none;color:inherit;background:#fff;
+    border:1px solid #e2e8f0;border-radius:14px;padding:15px 16px;transition:.2s;
+  }
+  .link-card:hover{border-color:#93c5fd;box-shadow:0 10px 24px rgba(29,78,216,.10);transform:translateY(-1px)}
+  .link-icon{
+    width:38px;height:38px;border-radius:11px;background:#eff6ff;color:#1d4ed8;display:grid;place-items:center;
+    font-weight:900;font-size:12px;flex:none;border:1px solid #dbeafe
+  }
+  .link-card b{display:block;color:var(--navy);font-size:14px}
+  .link-card span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+  footer{margin-top:36px;padding-top:18px;border-top:1px solid #dbeafe;color:var(--muted);font-size:12.5px}
+  .footer-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .small{font-size:12.5px;color:var(--muted)}
+  @media(max-width:980px){
+    .stats{grid-template-columns:repeat(3,1fr)}
+    .flow{grid-template-columns:1fr 1fr}
+    .two-col{grid-template-columns:1fr}
+    h1{font-size:36px}
+  }
+  @media(max-width:640px){
+    .wrap{padding:18px 14px 40px}
+    header.hero{padding:30px 24px;border-radius:18px}
+    .stats{grid-template-columns:repeat(2,1fr);margin:-16px 8px 26px}
+    .flow,.links{grid-template-columns:1fr}
+    h1{font-size:30px}
+  }
+  @media print{
+    body{background:#fff}
+    .wrap{max-width:none;padding:0}
+    header.hero{box-shadow:none}
+    .card,.step,.stat,.link-card{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Math Research Solve · 交付档案</div>
+    <h1>专题10 数列 · 研究路径</h1>
+    <p class="subtitle">从 12 页原卷到 64 题全解、169 个方法题次与 25 项程序核验：这条路径记录了题面重建、求解、复核、统计和修正的完整证据链。</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="专题10_数列_完整解答.html">打开完整解答 HTML</a>
+      <a class="btn" href="专题10_数列_方法统计与命题规律.html">打开方法统计 HTML</a>
+      <a class="btn" href="专题10_数列_完整解答.pdf">下载完整解答 PDF</a>
+      <a class="btn" href="专题10_数列_方法统计与命题规律.pdf">下载方法报告 PDF</a>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>12</b><span>原卷 PDF 页数</span></div>
+    <div class="stat"><b>64</b><span>完成题目（17+18+14+15）</span></div>
+    <div class="stat"><b>4</b><span>考点 / 题型模块</span></div>
+    <div class="stat"><b>169</b><span>方法题次（多标签）</span></div>
+    <div class="stat"><b>25/25</b><span>关键结果程序核验</span></div>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="no">01</div>
+      <div><h2>路径总览</h2><p>从原始 PDF 到可交付文档的六个阶段</p></div>
+    </div>
+    <div class="flow">
+      <div class="step"><span class="arrow">→</span><div class="tag">Step 01 · 取证</div><h3>原卷定位与问题识别</h3><p>目标文件为 <span class="code">E:\zhuomian\专题10 数列(原卷版).pdf</span>，共 12 页。文字层使用自定义字体，直接抽取得到乱码；因此不把文本抽取结果当作题面证据。</p></div>
+      <div class="step"><span class="arrow">→</span><div class="tag">Step 02 · 重建</div><h3>逐页图像转录</h3><p>将 12 页渲染为 180 dpi 页面图像，逐题核对题干、公式、选项、图表与下标；识别出 4 个考点、64 道题，其中选择 23、填空 21、解答 20。</p></div>
+      <div class="step"><span class="arrow">→</span><div class="tag">Step 03 · 求解</div><h3>四路并行与合并</h3><p>按考点01—04拆分求解；每题产出“原题—答案—详细解析—方法标签—关键思路”。部分子任务中断后，由主流程补齐考点02、04并合并全部文件。</p></div>
+      <div class="step"><span class="arrow">→</span><div class="tag">Step 04 · 复核</div><h3>统一方法与程序核验</h3><p>统一 19 类方法标签；用 Python 对分组穷举、解方程、子集和、组合计数、矩阵最大值、递推唯一性等做 25 项关键结果核验。</p></div>
+      <div class="step"><span class="arrow">→</span><div class="tag">Step 05 · 提炼</div><h3>频次统计与命题画像</h3><p>按“题”计次、一题可多标签；得到 169 个方法题次，归纳高频方法、四个考点的差异、命题趋势与易错点。</p></div>
+      <div class="step"><span class="arrow">→</span><div class="tag">Step 06 · 交付</div><h3>多格式汇总</h3><p>输出 73 页完整解答 PDF、12 页方法统计报告、64 行 CSV 索引、核验记录，以及 HTML / Markdown 源文件。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="no">02</div>
+      <div><h2>关键判断与处理</h2><p>路径中真正影响正确性的几个决定</p></div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <ul class="list">
+          <li><span class="dot"></span><div><b>文本层不可信，改用图像证据。</b> 直接读取 PDF 文本会得到乱码；改为逐页渲染、人工读图，并对关键公式局部放大核对（如 c(3ⁿ)、矩阵行列、下标和）。</div></li>
+          <li><span class="dot"></span><div><b>“项成等差”转化为“下标成等差”。</b> 考点04第9题中，等差数列的四个项能重排成等差，当且仅当四个下标能重排成四项等差；转换后问题变成纯组合分组，才能构造和计数。</div></li>
+          <li><span class="dot"></span><div><b>多标签统计，按题计次。</b> 一题可以同时使用多种方法；同一方法在同一题内只计一次。这样既能反映 64 题的方法覆盖，又不把“步骤数”误当成“题数”。</div></li>
+          <li><span class="dot"></span><div><b>把“怎么验证”写进路径。</b> 对可枚举题直接暴力验证，对公式题代入多组 n 验证，对构造题做可行性检查；不是只看答案“像不像”。</div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="note"><b>原卷细节一：</b>考点02第13题的②，原卷写作“最多有2个元素”，2024年北京卷原题写作“最多有3个元素”。取 <span class="code">a_n=2^(n-1)</span>、<span class="code">b_n=(-2)^(n-1)</span> 可知 M 有无穷多个元素；两种表述下②都假，答案①③④不变。</div>
+        <div class="note" style="margin-top:12px"><b>原卷细节二：</b>考点03第4题第(2)(i)问为 <span class="code">c_(3^n)</span>，不是 <span class="code">c_3</span>；第(2)(ii)问求和上限为 <span class="code">3^n-1</span>。这两个下标直接决定后续计数公式。</div>
+        <div class="ok" style="margin-top:12px"><b>答案不唯一：</b>考点01第9题，d = −2，但 a₁ 在 [8,10] 内均可；交付答案取 a₁ = 9 作为一个合法值。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="no">03</div>
+      <div><h2>核验证据</h2><p>25 项检查全部通过；下面是代表性的硬核验</p></div>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th style="width:170px">核验对象</th><th>方法</th><th style="width:90px">结果</th></tr></thead>
+        <tbody>
+          <tr><td>考点01 第1题</td><td>对 12 个数所有两两配对方式穷举，求可能的公共公差 d</td><td><span class="pill green">通过</span></td></tr>
+          <tr><td>考点01 第16题</td><td>直接计算 S<sub>i</sub> = (d/2)·i(i−5)，i = 1,…,100，统计不同值</td><td><span class="pill green">通过</span></td></tr>
+          <tr><td>考点02 第8题</td><td>构造 q = ∛(3/2) 的连续 9 项，验证四组三项和分别为 2, 4, 6, 8</td><td><span class="pill green">通过</span></td></tr>
+          <tr><td>考点03 第4题</td><td>验证 c(3ⁿ) 与 Σ(−1)ᵐaₘcₘ 公式（多组 n）</td><td><span class="pill green">通过</span></td></tr>
+          <tr><td>考点03 第5题</td><td>直接生成 {0,1} 子集和，验证互异与总和公式</td><td><span class="pill green">通过</span></td></tr>
+          <tr><td>考点03 第9、12题</td><td>逐项计算分块和与奇偶分组和，验证闭式公式</td><td><span class="pill green">通过</span></td></tr>
+          <tr><td>考点04 第7题</td><td>对两组候选四元组做 4! 排列并检查两两和集合，计数 48</td><td><span class="pill green">通过</span></td></tr>
+          <tr><td>考点04 第8题</td><td>穷举 5×4 的 2²⁰ 个 ±1 数阵，验证最大 1 的个数为 12</td><td><span class="pill green">通过</span></td></tr>
+          <tr><td>考点04 第10题</td><td>穷举 8 次合法操作的组合，验证目标增量序列无解</td><td><span class="pill green">通过</span></td></tr>
+          <tr><td>考点04 第13题</td><td>穷举满足递推与偶数项条件的前 10 项，验证唯一前缀</td><td><span class="pill green">通过</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="no">04</div>
+      <div><h2>修正轨迹</h2><p>路径不是一次性写对，而是“先做—再查—再改”</p></div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <ul class="list">
+          <li><span class="dot"></span><div><b>考点02 第8题：</b>上界证明最初用 n ≥ 1 表述，容易与“完整组序号”混淆；复核后改为“完整组序号 m ≥ 2，故 q³ ≤ 3/2”，并核验构造可取等。</div></li>
+          <li><span class="dot"></span><div><b>考点03 第4题：</b>把 (i) 的小问从 c₃ 纠正为 c(3ⁿ)，同时把求和上限改为 3ⁿ−1；修正后重新推导 cₙ = ⌊n/2⌋ + ⌊log₃n⌋ + 1 与最终求和公式。</div></li>
+          <li><span class="dot"></span><div><b>考点02 第13题：</b>保留原卷“最多2个”的表述，同时标注与官方原题“最多3个”的差异；用反例说明②无论哪种表述都为假。</div></li>
+          <li><span class="dot"></span><div><b>排版层：</b>修复了一处公式重复、目录多余条目导致的空白页，并调整了方法频次表的列宽，保证 PDF/HTML 可读。</div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--navy);font-size:17px">核验结果</h3>
+        <p style="margin-top:0">关键结果程序核验：<b>25 / 25</b> 通过。</p>
+        <p><a href="专题10_数列_核验记录.txt">查看完整核验记录</a></p>
+        <p class="small">核验脚本：<span class="code">work/verify_key_results.py</span><br/>数据汇总：<span class="code">work/summary_data.json</span><br/>文档构建：<span class="code">work/build_docs.py</span></p>
+        <div class="ok">结论：64 题的答案、核心公式与关键构造均有可复查的计算/枚举证据；证明题的完整文本在《完整解答》中。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="no">05</div>
+      <div><h2>文件导航</h2><p>HTML 版本、PDF、索引与源文件</p></div>
+    </div>
+    <div class="links">
+      <a class="link-card" href="专题10_数列_完整解答.html"><div class="link-icon">HTML</div><div><b>完整解答 HTML</b><span>73 页内容的自包含网页版，公式使用 MathML 渲染</span></div></a>
+      <a class="link-card" href="专题10_数列_方法统计与命题规律.html"><div class="link-icon">HTML</div><div><b>方法统计 HTML</b><span>方法频次、条形图、命题规律、易错点与答案速查</span></div></a>
+      <a class="link-card" href="专题10_数列_完整解答.pdf"><div class="link-icon">PDF</div><div><b>完整解答 PDF</b><span>适合打印与批注的 73 页完整版</span></div></a>
+      <a class="link-card" href="专题10_数列_方法统计与命题规律.pdf"><div class="link-icon">PDF</div><div><b>方法统计 PDF</b><span>12 页方法报告，包含高频方法条形图</span></div></a>
+      <a class="link-card" href="专题10_数列_题目方法索引.csv"><div class="link-icon">CSV</div><div><b>题目方法索引</b><span>64 行，字段含考点、题型、答案、方法代码、关键思路、来源</span></div></a>
+      <a class="link-card" href="专题10_数列_核验记录.txt"><div class="link-icon">TXT</div><div><b>核验记录</b><span>25 项关键结果检查的通过/失败记录</span></div></a>
+      <a class="link-card" href="专题10_数列_完整解答.md"><div class="link-icon">MD</div><div><b>完整解答 Markdown</b><span>可继续编辑的源文件</span></div></a>
+      <a class="link-card" href="专题10_数列_方法统计与命题规律.md"><div class="link-icon">MD</div><div><b>方法统计 Markdown</b><span>可继续编辑的报告源文件</span></div></a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-row">
+      <div>研究路径页面 · 专题10 数列 · 64 题全解</div>
+      <div>源文件：<span class="code">E:\zhuomian\专题10 数列(原卷版).pdf</span></div>
+    </div>
+    <p style="margin-top:10px">说明：本页是本次解题任务的证据链与路径索引，未创建正式 MRS 项目库；如需把本次研究正式登记为 MRS 项目、复核记录或交接文档，可以在此路径基础上继续归档。</p>
+  </footer>
+
+</div>
+</body>
+</html>
