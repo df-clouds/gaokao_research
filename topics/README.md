@@ -14,5 +14,9 @@
 | 07 | 概率与统计 | 知识框架已整理 | [进入](07-probability-statistics/README.md) |
 | 08 | 立体几何 | 知识框架已整理 | [进入](08-solid-geometry/README.md) |
 | 09 | 解析几何 | 知识框架已整理 | [进入](09-analytic-geometry/README.md) |
+| 13 | 圆锥曲线选填题 | 56题研究发布包 | [进入](13-conic-sections/README.md) |
+| 11 | 空间向量与立体几何 | 逐题成果已整理，部分题待高清复核 | [进入](11-space-vectors-solid-geometry/README.md) |
+| 16 | 排列组合与二项式定理 | 完整发布包 | [进入](16-permutations-binomial/README.md) |
+| 17 | 概率与随机变量及分布列 | 完整发布包 | [进入](17-probability-random-variables/README.md) |
 
 [返回全局研究地图](../research-map/) · [返回首页](../index.html)
