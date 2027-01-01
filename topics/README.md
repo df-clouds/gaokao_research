@@ -11,5 +11,8 @@
 | 05 | 平面向量 | 已形成主干 | [进入](05-vectors/README.md) |
 | 06 | 数列 | 完整发布包 | [进入](06-sequences/README.md) |
 | 07 | 概率统计、立体几何、解析几何 | 待拆分补全 | [进入](07-other-domains/README.md) |
+| 07 | 概率与统计 | 知识框架已整理 | [进入](07-probability-statistics/README.md) |
+| 08 | 立体几何 | 知识框架已整理 | [进入](08-solid-geometry/README.md) |
+| 09 | 解析几何 | 知识框架已整理 | [进入](09-analytic-geometry/README.md) |
 
 [返回全局研究地图](../research-map.md) · [返回首页](../index.html)
