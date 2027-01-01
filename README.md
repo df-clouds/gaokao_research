@@ -6,7 +6,7 @@
 
 ## 从单专题升级为全学科地图
 
-入口：[全高考数学研究地图](research-map.html) · [方法总览](knowledge-map.md) · [在线主页](index.html)
+入口：[全高考数学研究地图](research-map/) · [方法总览](knowledge-map.md) · [在线主页](index.html)
 
 本仓库不把脚本、构建过程或技术实现当作知识成果；知识层只保留：
 
@@ -30,7 +30,7 @@
 
 - [专题10·数列成果包](topics/10-sequences/README.md)：完整解答、方法统计、逐题索引与研究路径。
 - [全局知识地图](knowledge-map.md)：按知识域整理方法、题型和命题规律。
-- [研究地图与证据状态](research-map.html)：全学科入口、专题状态、证据边界和待补问题。
+- [研究地图与证据状态](research-map/)：全学科入口、专题状态、证据边界和待补问题。
 
 ## 研究口径
 

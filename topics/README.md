@@ -15,4 +15,4 @@
 | 08 | 立体几何 | 知识框架已整理 | [进入](08-solid-geometry/README.md) |
 | 09 | 解析几何 | 知识框架已整理 | [进入](09-analytic-geometry/README.md) |
 
-[返回全局研究地图](../research-map.html) · [返回首页](../index.html)
+[返回全局研究地图](../research-map/) · [返回首页](../index.html)
